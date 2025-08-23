@@ -278,11 +278,11 @@ OOZ_DAC:
 	dc.b	dSnare1, $06, dCrash, $30, dSnare1, dSnare1, $2A, dCrash, $06
 
 OOZ_Loop00:
-	dc.b	dCrash, $03, dKick, dKick, nRst, dSnare, $09, $06, dKick, $03, dKick, nRst
+	dc.b	dHiTom, $03, dKick, dKick, nRst, dSnare, $09, $06, dKick, $03, dKick, nRst
 	dc.b	dSnare, $06, dKick, $03, nRst, dKick, dKick, dKick, nRst, dSnare, $09, $06
 	dc.b	dKick, $03, dKick, nRst, dSnare, $06, $03, $03
 	smpsLoop            $00, $0A, OOZ_Loop00
-	dc.b	dCrash, $24, dSnare, $03, $03, dKick, $06
+	dc.b	dCrash, $24, dSnare, $03, $03, dCrash, $06
 	smpsJump            OOZ_Loop00
 
 OOZ_Voices:

@@ -300,24 +300,25 @@ Obj01_OutWater:
 ; ---------------------------------------------------------------------------
 ; loc_1A26E:
 Obj01_MdNormal_Checks:
-	move.b	(Ctrl_1_Press_Logical).w,d0
-	andi.b	#button_B_mask|button_C_mask|button_A_mask,d0
-	bne.s	Obj01_MdNormal
+
 	cmpi.b	#AniIDSonAni_Blink,anim(a0)
-	beq.s	return_1A2DE
-	cmpi.b	#AniIDSonAni_GetUp,anim(a0)
-	beq.s	return_1A2DE
+	bne.S	+
+	move.b	(Ctrl_1_Logical).w,d0
+	andi.b	#button_A_mask,d0
+	bne.S	return_1A2DE
+
++
+	move.b	(Ctrl_1_Press_Logical).w,d0
+	andi.b	#button_B_mask|button_C_mask,d0
+	bne.s	Obj01_MdNormal
+
 	cmpi.b	#AniIDSonAni_Wait,anim(a0)
 	bne.s	Obj01_MdNormal
-	cmpi.b	#$1E,anim_frame(a0)
-	blo.s	Obj01_MdNormal
-	move.b	(Ctrl_1_Held_Logical).w,d0
-	andi.b	#button_up_mask|button_down_mask|button_left_mask|button_right_mask|button_B_mask|button_C_mask|button_A_mask,d0
-	beq.s	return_1A2DE
+	move.b	(Ctrl_1_Logical).w,d0
+	andi.b	#button_A_mask,d0	
+	beq.S	Obj01_MdNormal
 	move.b	#AniIDSonAni_Blink,anim(a0)
-	cmpi.b	#$AC,anim_frame(a0)
-	blo.s	return_1A2DE
-	move.b	#AniIDSonAni_GetUp,anim(a0)
+
 	bra.s	return_1A2DE
 ; ---------------------------------------------------------------------------
 ; loc_1A2B8:
@@ -430,6 +431,11 @@ Obj01_NotRight:
 	bne.w	Obj01_ResetScr	; if yes, branch
 	bclr	#5,status(a0)
 	move.b	#AniIDSonAni_Wait,anim(a0)	; use "standing" animation
+	move.b	(Ctrl_1_Logical).w,d0
+	andi.b	#button_A_mask,d0	
+	beq.S	+
+	move.b	#AniIDSonAni_Blink,anim(a0)
++
 	btst	#3,status(a0)
 	beq.w	Sonic_Balance
 	movea.w	interact(a0),a1	; load interacting object's RAM space
@@ -467,14 +473,14 @@ Sonic_BalanceOnObjRight:
 	addq.w	#6,d2
 	cmp.w	d2,d1
 	blt.w	Obj01_ResetScr
-	move.b	#AniIDSonAni_Balance2,anim(a0)
+	move.b	#AniIDSonAni_Balance,anim(a0)
 	bra.w	Obj01_ResetScr
 	; on right edge of object but facing left:
-+	move.b	#AniIDSonAni_Balance3,anim(a0)
++	move.b	#AniIDSonAni_Balance2,anim(a0)
 	addq.w	#6,d2
 	cmp.w	d2,d1
 	blt.w	Obj01_ResetScr
-	move.b	#AniIDSonAni_Balance4,anim(a0)
+	move.b	#AniIDSonAni_Balance2,anim(a0)
 	bclr	#0,status(a0)
 	bra.w	Obj01_ResetScr
 ; ---------------------------------------------------------------------------
@@ -486,13 +492,13 @@ Sonic_BalanceOnObjLeft:
 	move.b	#AniIDSonAni_Balance,anim(a0)
 	cmpi.w	#-4,d1
 	bge.w	Obj01_ResetScr
-	move.b	#AniIDSonAni_Balance2,anim(a0)
+	move.b	#AniIDSonAni_Balance,anim(a0)
 	bra.w	Obj01_ResetScr
 	; on left edge of object but facing right:
-+	move.b	#AniIDSonAni_Balance3,anim(a0)
++	move.b	#AniIDSonAni_Balance2,anim(a0)
 	cmpi.w	#-4,d1
 	bge.w	Obj01_ResetScr
-	move.b	#AniIDSonAni_Balance4,anim(a0)
+	move.b	#AniIDSonAni_Balance2,anim(a0)
 	bset	#0,status(a0)
 	bra.w	Obj01_ResetScr
 ; ---------------------------------------------------------------------------
@@ -517,13 +523,13 @@ Sonic_Balance:
 	move.b	#AniIDSonAni_Balance2,anim(a0)
 	bra.w	Obj01_ResetScr
 	; on right edge but facing left:
-+	move.b	#AniIDSonAni_Balance3,anim(a0)
++	move.b	#AniIDSonAni_Balance,anim(a0)
 	move.w	x_pos(a0),d3
 	subq.w	#6,d3
 	jsr	(ChkFloorEdge_Part2).l
 	cmpi.w	#$C,d1
 	blt.w	Obj01_ResetScr
-	move.b	#AniIDSonAni_Balance4,anim(a0)
+	move.b	#AniIDSonAni_Balance2,anim(a0)
 	bclr	#0,status(a0)
 	bra.w	Obj01_ResetScr
 ; ---------------------------------------------------------------------------
@@ -541,13 +547,13 @@ Sonic_BalanceLeft:
 	move.b	#AniIDSonAni_Balance2,anim(a0)
 	bra.w	Obj01_ResetScr
 	; on left edge but facing right:
-+	move.b	#AniIDSonAni_Balance3,anim(a0)
++	move.b	#AniIDSonAni_Balance,anim(a0)
 	move.w	x_pos(a0),d3
 	addq.w	#6,d3
 	jsr	(ChkFloorEdge_Part2).l
 	cmpi.w	#$C,d1
 	blt.w	Obj01_ResetScr
-	move.b	#AniIDSonAni_Balance4,anim(a0)
+	move.b	#AniIDSonAni_Balance2,anim(a0)
 	bset	#0,status(a0)
 	bra.w	Obj01_ResetScr
 ; ---------------------------------------------------------------------------
@@ -877,6 +883,11 @@ Sonic_CheckRollStop:
 	move.b	#$13,y_radius(a0)
 	move.b	#9,x_radius(a0)
 	move.b	#AniIDSonAni_Wait,anim(a0)
+	move.b	(Ctrl_1_Logical).w,d0
+	andi.b	#button_A_mask,d0	
+	beq.S	+
+	move.b	#AniIDSonAni_Blink,anim(a0)
++
 	subq.w	#5,y_pos(a0)
 	bra.s	Obj01_Roll_ResetScr
 
@@ -1151,7 +1162,7 @@ return_1AA36:
 ; loc_1AA38:
 Sonic_Jump:
 	move.b	(Ctrl_1_Press_Logical).w,d0
-	andi.b	#button_B_mask|button_C_mask|button_A_mask,d0 ; is A, B or C pressed?
+	andi.b	#button_B_mask|button_C_mask,d0 ; is A, B or C pressed?
 	beq.w	return_1AAE6	; if not, return
 	moveq	#0,d0
 	move.b	angle(a0),d0
@@ -1226,7 +1237,7 @@ Sonic_JumpHeight:
 	cmp.w	y_vel(a0),d1	; is Sonic going up faster than d1?
 	ble.s	Sonic_JumpMoves		; if not, branch
 	move.b	(Ctrl_1_Held_Logical).w,d0
-	andi.b	#button_B_mask|button_C_mask|button_A_mask,d0 ; is a jump button pressed?
+	andi.b	#button_B_mask|button_C_mask,d0 ; is a jump button pressed?
 	bne.s	+		; if yes, branch
 	move.w	d1,y_vel(a0)	; immediately reduce Sonic's upward speed to d1
 +
@@ -1253,10 +1264,6 @@ Sonic_DoubleJump:
 	jmp	(PlaySound).l
 
 Sonic_JumpMoves:
-	jsr	Sonic_CheckGoSuper
-	move.b	(Ctrl_1_Press_Logical).w,d0
-	andi.b	#button_A_mask,d0 ; is a jump button pressed?
-	bne.s	Sonic_DashDown
 	move.b	(Ctrl_1_Press_Logical).w,d0
 	andi.b	#button_B_mask,d0 ; is a jump button pressed?
 	bne.s	Sonic_DoubleJump
@@ -1264,14 +1271,7 @@ Sonic_JumpMoves:
 	andi.b	#button_C_mask,d0 ; is a jump button pressed?
 	bne.s	Sonic_Dash
 	rts
-Sonic_DashDown:
-	move.w	#0,x_vel(a0)		; halt horizontal speed...
-	move.w	#0,ground_vel(a0)	; ...both ground and air
-	move.w	#$780,y_vel(a0)		; force Sonic down
-	clr.b	jumping(a0)
-	move.b	#1,double_jump_flag(a0)
-	move.w	#SndID_SpindashRelease,d0	; spindash zoom sound
-	jmp	(PlaySound).l
+
 Sonic_Dash:
 	clr.b	jumping(a0)
 	move.b	#1,double_jump_flag(a0)
@@ -2449,13 +2449,14 @@ SAnim_WalkRun:
     endif
 	add.w	d2,d2
 +
-	tst.b	(Super_Sonic_flag).w
-	bne.s	SAnim_Super
-	lea	(SonAni_Run).l,a1	; use running animation
-	cmpi.w	#$600,d2		; is Sonic at running speed?
+	lea	(SonAni_Dash3).l,a1	; use running animation
+	cmpi.w	#$800,d2		; is Sonic at running speed?
 	bhs.s	+			; use running animation
 	tst.b   peelout_flag(a0)
 	bne.s	+
+	lea	(SonAni_Run).l,a1	; use running animation
+	cmpi.w	#$600,d2		; is Sonic at running speed?
+	bhs.s	+			; use running animation
 	lea	(SonAni_Walk).l,a1	; if yes, branch
 	add.b	d0,d0
 +
@@ -2543,7 +2544,7 @@ SAnim_Tumble:
 	andi.b	#$FC,render_flags(a0)
 	addi.b	#$B,d0
 	divu.w	#$16,d0
-	addi.b	#$5F,d0
+	addi.b	#$1,d0
 	move.b	d0,mapping_frame(a0)
 	move.b	#0,anim_frame_duration(a0)
 	rts
@@ -2565,7 +2566,7 @@ loc_1B566:
 
 loc_1B572:
 	divu.w	#$16,d0
-	addi.b	#$5F,d0
+	addi.b	#$1,d0
 	move.b	d0,mapping_frame(a0)
 	move.b	#0,anim_frame_duration(a0)
 	rts
@@ -2661,71 +2662,62 @@ SupSonAni_Transform_ptr:	offsetTableEntry.w SupSonAni_Transform	; 31 ; $1F
 SonAni_Lying_ptr:		offsetTableEntry.w SonAni_Lying		; 32 ; $20
 SonAni_LieDown_ptr:		offsetTableEntry.w SonAni_LieDown	; 33 ; $21
 
-SonAni_Walk:	dc.b $FF, $F,$10,$11,$12,$13,$14, $D, $E,$FF
+SonAni_Walk:	dc.b $FF, $3a,$3b,$3c,$3d,$3e,$3f, $40, $41,$FF
 	rev02even
-SonAni_Run:	dc.b $FF,$2D,$2E,$2F,$30,$FF,$FF,$FF,$FF,$FF
+SonAni_Run:	dc.b $FF,$5a,$5b,$5c,$5d,$FF,$FF,$FF,$FF,$FF
 	rev02even
-SonAni_Roll:	dc.b $FE,$3D,$41,$3E,$41,$3F,$41,$40,$41,$FF
+SonAni_Roll:	dc.b $FE,$24,$28,$25,$28,$26,$28,$27,$28,$FF
 	rev02even
-SonAni_Roll2:	dc.b $FE,$3D,$41,$3E,$41,$3F,$41,$40,$41,$FF
+SonAni_Roll2:	dc.b $FE,$24,$28,$25,$28,$26,$28,$27,$28,$FF
 	rev02even
-SonAni_Push:	dc.b $FD,$48,$49,$4A,$4B,$FF,$FF,$FF,$FF,$FF
+SonAni_Push:	dc.b $FD,$1e,$1f,$20,$21,$FF,$FF,$FF,$FF,$FF
 	rev02even
 SonAni_Wait:
-	dc.b   5,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1
-	dc.b   1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  2
-	dc.b   3,  3,  3,  3,  3,  4,  4,  4,  5,  5,  5,  4,  4,  4,  5,  5
-	dc.b   5,  4,  4,  4,  5,  5,  5,  4,  4,  4,  5,  5,  5,  6,  6,  6
-	dc.b   6,  6,  6,  6,  6,  6,  6,  4,  4,  4,  5,  5,  5,  4,  4,  4
-	dc.b   5,  5,  5,  4,  4,  4,  5,  5,  5,  4,  4,  4,  5,  5,  5,  6
-	dc.b   6,  6,  6,  6,  6,  6,  6,  6,  6,  4,  4,  4,  5,  5,  5,  4
-	dc.b   4,  4,  5,  5,  5,  4,  4,  4,  5,  5,  5,  4,  4,  4,  5,  5
-	dc.b   5,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  4,  4,  4,  5,  5
-	dc.b   5,  4,  4,  4,  5,  5,  5,  4,  4,  4,  5,  5,  5,  4,  4,  4
-	dc.b   5,  5,  5,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  7,  8,  8
-	dc.b   8,  9,  9,  9,$FE,  6
+	dc.b   5,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D
+	dc.b   $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $E
+	dc.b   $10,  $10,  $10,  $10,  $10,  $11,  $11,  $11, $FE,  6
 	rev02even
-SonAni_Balance:	dc.b   9,$CC,$CD,$CE,$CD,$FF
+SonAni_Balance:	dc.b   9,$36,$37,$38,$39,$FF
 	rev02even
-SonAni_LookUp:	dc.b   5, $B, $C,$FE,  1
+SonAni_LookUp:	dc.b   5, $14, $15,$FE,  1
 	rev02even
-SonAni_Duck:	dc.b   5,$4C,$4D,$FE,  1
+SonAni_Duck:	dc.b   5,$16,$17,$FE,  1
 	rev02even
-SonAni_Spindash:dc.b   0,$42,$43,$42,$44,$42,$45,$42,$46,$42,$47,$FF
+SonAni_Spindash:dc.b   0,$2E,$29,$2E,$2a,$2E,$2b,$2E,$2c,$2E,$2d,$FF
 	rev02even
-SonAni_Blink:	dc.b   1,  2,$FD,  0
+SonAni_Blink:	dc.b   1,  $F,$FD,  0
 	rev02even
 SonAni_GetUp:	dc.b   3, $A,$FD,  0
 	rev02even
-SonAni_Balance2:dc.b   3,$C8,$C9,$CA,$CB,$FF
+SonAni_Balance2:dc.b   3,$32,$33,$34,$35,$FF
 	rev02even
-SonAni_Stop:	dc.b   5,$D2,$D3,$D4,$D5,$FD,  0 ; halt/skidding animation
+SonAni_Stop:	dc.b   5,$1B,$1C,$1B,$1D,$FD,  0 ; halt/skidding animation
 	rev02even
 SonAni_Float:	dc.b   7,$54,$59,$FF
 	rev02even
 SonAni_Float2:	dc.b   7,$54,$55,$56,$57,$58,$FF
 	rev02even
-SonAni_Spring:	dc.b $2F,$5B,$FD,  0
+SonAni_Spring:	dc.b $2F,$18,$FD,  0
 	rev02even
 SonAni_Hang:	dc.b   1,$50,$51,$FF
 	rev02even
-SonAni_Dash2:	dc.b  $F,$D6,$FF	;Tecnically would be invalid in stock sonic 2, but here, it is one of the victory frames
+SonAni_Dash2:	dc.b  $F,$F,$FF	;Tecnically would be invalid in stock sonic 2, but here, it is one of the victory frames
 	rev02even
-SonAni_Dash3:	dc.b  $F,$43,$44,$FE,  1 ; Unused, just uses 2 random spindash frames
+SonAni_Dash3:	dc.b $FF,$6a,$6b,$6c,$6d,$FF,$FF,$FF,$FF,$FF
 	rev02even
 SonAni_Hang2:	dc.b $13,$6B,$6C,$FF
 	rev02even
 SonAni_Bubble:	dc.b  $B,$5A,$5A,$11,$12,$FD,  0 ; breathe
 	rev02even
-SonAni_DeathBW:	dc.b $20,$D6,$D7,$FF
+SonAni_DeathBW:	dc.b $20,$12,$13,$FF
 	rev02even
-SonAni_Drown:	dc.b $20,$5D,$FF
+SonAni_Drown:	dc.b $20,$2F,$FF
 	rev02even
-SonAni_Death:	dc.b $20,$5C,$FF
+SonAni_Death:	dc.b $20,$30,$2F,$FE, 0
 	rev02even
-SonAni_Hurt:	dc.b $40,$4E,$FF
+SonAni_Hurt:	dc.b $40,$22,$FF
 	rev02even
-SonAni_Slide:	dc.b   9,$4E,$4F,$FF
+SonAni_Slide:	dc.b   9,$22,$23,$FF
 	rev02even
 SonAni_Blank:	dc.b $77,  0,$FD,  0
 	rev02even

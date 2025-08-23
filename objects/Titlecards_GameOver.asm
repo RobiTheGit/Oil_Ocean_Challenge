@@ -1186,174 +1186,54 @@ Obj34_MapUnc_147BA:	offsetTable
 	offsetTableEntry.w TC_3
 	offsetTableEntry.w TC_STH
 	offsetTableEntry.w TC_RedStripes
-TC_EHZ:	dc.w $B
-	dc.w $5, $8580, $82C0, $FFB0 ;E
-	dc.w $9, $85DE, $82ED, $FFC0 ;M
-	dc.w $5, $8580, $82C0, $FFD8 ;E
-	dc.w $5, $85E4, $82F1, $FFE8 ;R
-	dc.w $5, $85E8, $82F3, $FFF8 ;A
-	dc.w $5, $85EC, $82F5, $8 ;L
-	dc.w $5, $85F0, $82F7, $18 ;D
-
-	dc.w $5, $85F4, $82F9, $38 ;H
-	dc.w $1, $85F8, $82FB, $48 ;I
-	dc.w $5, $85EC, $82F5, $50 ;L
-	dc.w $5, $85EC, $82F5, $60 ;L
-
-
-TC_MTZ:	dc.w $A
-	dc.w 9,	$85DE, $82EF, $FFE0
-	dc.w 5,	$8580, $82C0, $FFF8
-	dc.w 5,	$85E4, $82F2, 8
-	dc.w 5,	$85E8, $82F4, $18
-	dc.w 5,	$8588, $82C4, $28
-	dc.w 5,	$85EC, $82F6, $38
-	dc.w 5,	$8588, $82C4, $48
-	dc.w 5,	$85F0, $82F8, $58
-	dc.w 1,	$85F4, $82FA, $68
-	dc.w 5,	$85F6, $82FB, $70
-TC_HTZ:	dc.w 7
-	dc.w 5,	$85DE, $82EF, 8
-	dc.w 1,	$85E2, $82F1, $18
-	dc.w 5,	$85E4, $82F2, $20
-	dc.w 5,	$85E4, $82F2, $30
-	dc.w 5,	$85E8, $82F4, $51
-	dc.w 5,	$8588, $82C4, $60
-	dc.w 5,	$85EC, $82F6, $70
-TC_HPZ:	dc.w $C
-	dc.w 5,	$85DE, $82EF, $FFB8
-	dc.w 1,	$85E2, $82F1, $FFC8
-	dc.w 5,	$85E4, $82F2, $FFD0
-	dc.w 5,	$85E4, $82F2, $FFE0
-	dc.w 5,	$8580, $82C0, $FFF0
-	dc.w 5,	$8584, $82C2, 0
-	dc.w 5,	$85E8, $82F4, $20
-	dc.w 5,	$85EC, $82F6, $30
-	dc.w 5,	$85F0, $82F8, $40
-	dc.w 5,	$85EC, $82F6, $50
-	dc.w 5,	$85F4, $82FA, $60
-	dc.w 5,	$8580, $82C0, $70
-TC_OOZ:	dc.w 8
-	dc.w $0005, $8588, $82C4, $FFB8	; O
-	dc.w $0001, $85DE, $82EF, $FFC8	; I
-	dc.w $0005, $85E0, $82F0, $FFD0	; L
+TC_OOZ:	dc.w 8	; OIL OCEAN
+	dc.w $0005, $8588, $82C4, $FFF8	; O
+	dc.w $0001, $85DE, $82EF, $0008	; I
+	dc.w $0005, $85E0, $82F0, $0010	; L
 					; space
-	dc.w $0005, $8588, $82C4, $FFF0	; O
-	dc.w $0005, $85E4, $82F2, $0000	; C
-	dc.w $0005, $8580, $82C0, $0010	; E
-	dc.w $0005, $85E8, $82F4, $0020	; A
-	dc.w $0005, $8584, $82C2, $0030	; N
+	dc.w $0005, $8588, $82C4, $0030	; O
+	dc.w $0005, $85E4, $82F2, $0040	; C
+	dc.w $0005, $8580, $82C0, $0050	; E
+	dc.w $0005, $85E8, $82F4, $0060	; A
+	dc.w $0005, $8584, $82C2, $0070	; N
+TC_EHZ:	dc.w $B
+TC_MTZ:	dc.w $A
+TC_HTZ:	dc.w 7
+TC_HPZ:	dc.w $C
 TC_MCZ:	dc.w $A
-	dc.w 9,	$85DE, $82EF, $FFD0
-	dc.w 5,	$85E4, $82F2, $FFE8
-	dc.w 5,	$85E8, $82F4, $FFF8
-	dc.w 5,	$85EC, $82F6, 8
-	dc.w 1,	$85F0, $82F8, $18
-	dc.w 5,	$85F2, $82F9, $20
-	dc.w 5,	$85F2, $82F9, $41
-	dc.w 5,	$85F6, $82FB, $50
-	dc.w 5,	$85FA, $82FD, $60
-	dc.w 5,	$8580, $82C0, $70
 TC_CNZ:	dc.w $B
-	dc.w 5,	$85DE, $82EF, $FFD1
-	dc.w 5,	$85E2, $82F1, $FFE0
-	dc.w 5,	$85E6, $82F3, $FFF0
-	dc.w 1,	$85EA, $82F5, 0
-	dc.w 5,	$8584, $82C2, 8
-	dc.w 5,	$8588, $82C4, $18
-	dc.w 5,	$8584, $82C2, $38
-	dc.w 1,	$85EA, $82F5, $48
-	dc.w 5,	$85EC, $82F6, $50
-	dc.w 5,	$85F0, $82F8, $60
-	dc.w 5,	$85F4, $82FA, $70
 TC_CPZ:	dc.w $D
-	dc.w 5,	$85DE, $82EF, $FFA4
-	dc.w 5,	$85E2, $82F1, $FFB4
-	dc.w 5,	$8580, $82C0, $FFC4
-	dc.w 9,	$85E6, $82F3, $FFD1
-	dc.w 1,	$85EC, $82F6, $FFE9
-	dc.w 5,	$85DE, $82EF, $FFF1
-	dc.w 5,	$85EE, $82F7, 0
-	dc.w 5,	$85F2, $82F9, $10
-	dc.w 5,	$85F6, $82FB, $31
-	dc.w 5,	$85F2, $82F9, $41
-	dc.w 5,	$85EE, $82F7, $50
-	dc.w 5,	$8584, $82C2, $60
-	dc.w 5,	$85FA, $82FD, $70
 TC_ARZ:	dc.w $B
-	dc.w 5,	$85DE, $82EF, $FFD2
-	dc.w 5,	$85E2, $82F1, $FFE2
-	dc.w 5,	$85E6, $82F3, $FFF2
-	dc.w 5,	$85DE, $82EF, 0
-	dc.w 5,	$85EA, $82F5, $10
-	dc.w 1,	$85EE, $82F7, $20
-	dc.w 5,	$85F0, $82F8, $28
-	dc.w 5,	$85F4, $82FA, $48
-	dc.w 5,	$85E6, $82F3, $58
-	dc.w 1,	$85EE, $82F7, $68
-	dc.w 5,	$8584, $82C2, $70
 TC_SCZ:	dc.w 8
-	dc.w 5,	$85DE, $82EF, $FFF0
-	dc.w 5,	$85E2, $82F1, 0
-	dc.w 5,	$85E6, $82F3, $10
-	dc.w 5,	$85EA, $82F5, $30
-	dc.w 5,	$85EE, $82F7, $40
-	dc.w 5,	$85F2, $82F9, $50
-	dc.w 5,	$85DE, $82EF, $60
-	dc.w 5,	$8580, $82C0, $70
 TC_WFZ:	dc.w $C
-	dc.w 9,	$85DE, $82EF, $FFB1
-	dc.w 1,	$85E4, $82F2, $FFC8
-	dc.w 5,	$8584, $82C2, $FFD0
-	dc.w 5,	$85E6, $82F3, $FFE0
-	dc.w 5,	$85EA, $82F5, 1
-	dc.w 5,	$8588, $82C4, $10
-	dc.w 5,	$85EE, $82F7, $20
-	dc.w 5,	$85F2, $82F9, $30
-	dc.w 5,	$85EE, $82F7, $40
-	dc.w 5,	$8580, $82C0, $50
-	dc.w 5,	$85F6, $82FB, $5F
-	dc.w 5,	$85F6, $82FB, $6F
 TC_DEZ:	dc.w 8
-	dc.w 5,	$85DE, $82EF, $FFF2
-	dc.w 5,	$8580, $82C0, 2
-	dc.w 5,	$85E2, $82F1, $10
-	dc.w 5,	$85E6, $82F3, $20
-	dc.w 5,	$85EA, $82F5, $30
-	dc.w 5,	$8580, $82C0, $51
-	dc.w 5,	$85EE, $82F7, $60
-	dc.w 5,	$85EE, $82F7, $70
-TC_ZONE:	dc.w 5	; PLACE
-	dc.w $0005, $85EC, $82F6, $FFB0	; P
-	dc.w $0005, $85E0, $82F0, $FFC0	; L
-	dc.w $0005, $85E8, $82F4, $FFD0	; A
-	dc.w $0005, $85E4, $82F2, $FFE0	; C
-	dc.w $0005, $8580, $82C0, $FFf0	; E
-
+TC_ZONE:	dc.w 5
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
 TC_1:	dc.w 1
 	dc.w 0,	$0000, $0000, 0
-
 TC_2:	dc.w 1
 	dc.w $0, $0000,	$0000, 0
-
 TC_3:	dc.w 1
 	dc.w $0, $0000,	$0000, 0
-
 TC_STH:	dc.w 5
-	dc.w $D, $85B0,	$82D8, $FFB8
-	dc.w $D, $85B8,	$82DC, $FFD8
-	dc.w $D, $85C0,	$82E0, $FFF8
-	dc.w $D, $85C8,	$82E4, $18
-	dc.w 5,	$85D0, $82E8, $38
-
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
 TC_RedStripes:	dc.w 7
-	dc.w $9003, $85D4, $82EA, 0
-	dc.w $B003, $85D4, $82EA, 0
-	dc.w $D003, $85D4, $82EA, 0
-	dc.w $F003, $85D4, $82EA, 0
-	dc.w $1003, $85D4, $82EA, 0
-	dc.w $3003, $85D4, $82EA, 0
-	dc.w $5003, $85D4, $82EA, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+
 ; -------------------------------------------------------------------------------
 ; sprite mappings
 ; -------------------------------------------------------------------------------
@@ -1414,9 +1294,9 @@ word_14DA0:	dc.w 7
 	dc.w 5,	$85B8, $82DC, $18
 	dc.w 5,	$85BC, $82DE, $28
 word_14DDA:	dc.w 3
-	dc.w 5,	$85B0, $82D8, 0
-	dc.w 5,	$85B4, $82DA, $10
-	dc.w 5,	$85D4, $82EA, $1F
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
+	dc.w 0,	$0000, $0000, 0
 word_14DF4:	dc.w 5
 	dc.w 9,	$A5E6, $A2F3, $FFB8
 	dc.w 5,	$A5EC, $A2F6, $FFD0
@@ -1780,32 +1660,20 @@ Off_TitleCardLetters:
 
 ; word_15832:
 TitleCardLetters:
-
-TitleCardLetters_EHZ:
-	titleLetters	"EMERALD HILL"
-TitleCardLetters_MTZ:
-	titleLetters	"METROPOLIS"
-TitleCardLetters_HTZ:
-	titleLetters	"HILL TOP"
-TitleCardLetters_HPZ:
-	titleLetters	"HIDDEN PALACE"
 TitleCardLetters_OOZ:
 	titleLetters	"ILCAP"
+TitleCardLetters_EHZ:
+TitleCardLetters_MTZ:
+TitleCardLetters_HTZ:
+TitleCardLetters_HPZ:
 TitleCardLetters_MCZ:
-	titleLetters	"MYSTIC CAVE"
 TitleCardLetters_CNZ:
-	titleLetters	"CASINO NIGHT"
 TitleCardLetters_CPZ:
-	titleLetters	"CHEMICAL PLANT"
 TitleCardLetters_ARZ:
-	titleLetters	"AQUATIC RUIN"
 TitleCardLetters_SCZ:
-	titleLetters	"SKY CHASE"
 TitleCardLetters_WFZ:
-	titleLetters	"WING FORTRESS"
 TitleCardLetters_DEZ:
-	titleLetters	"DEATH EGG"
-
+	nop
  charset ; revert character set
 
 ; ===========================================================================

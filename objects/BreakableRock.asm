@@ -78,7 +78,7 @@ Obj32_BouncePlayer:
 	move.b	#2,routine(a1)
 	bset	#1,status(a1)
 	bclr	#3,status(a1)
-	move.w	#-$800,y_vel(a1)
+	move.w	#-$A00,y_vel(a1)
 
 +
 	bset	#1,status(a1)
