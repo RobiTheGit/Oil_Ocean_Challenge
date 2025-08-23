@@ -1631,7 +1631,7 @@ Sonic_AirCurl:
 	beq.s	+			; if not, branch
 	tst.b	spindash_flag(a0)
 	bne.s	+
-	clr.b	jumping(a0)
+	move.b	#1,jumping(a0)
 	move.b	#$E,y_radius(a0)
 	move.b	#7,x_radius(a0)
 	move.b	#AniIDSonAni_Roll,anim(a0)	; use "jumping" animation
@@ -2671,7 +2671,7 @@ SonAni_Roll2:	dc.b $FE,$24,$28,$25,$28,$26,$28,$27,$28,$FF
 SonAni_Push:	dc.b $FD,$1e,$1f,$20,$21,$FF,$FF,$FF,$FF,$FF
 	rev02even
 SonAni_Wait:
-	dc.b   5,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D
+	dc.b   5
 	dc.b   $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $D,  $E
 	dc.b   $10,  $10,  $10,  $10,  $10,  $11,  $11,  $11, $FE,  6
 	rev02even
