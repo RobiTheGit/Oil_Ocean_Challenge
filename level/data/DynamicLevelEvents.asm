@@ -1045,8 +1045,6 @@ LevEvents_OOZ2_Routine2:
 	move.b	#8,(Current_Boss_ID).w
 	moveq	#PLCID_OozBoss,d0
 	jsrto	(LoadPLC).l, JmpTo2_LoadPLC
-	moveq	#PalID_OOZ_B,d0
-	jsrto	(PalLoad_Now).l, JmpTo2_PalLoad_Now
 +
 	rts
 ; ===========================================================================

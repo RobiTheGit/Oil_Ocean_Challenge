@@ -75,7 +75,7 @@ Obj55_Main_Init:
 	move.b	#8,mainspr_mapframe(a0)
 	move.b	#1,mainspr_childsprites(a0)
 	addq.b	#2,boss_routine(a0)	; => Obj55_Main_Surface
-	move.w	#-$80,(Boss_Y_vel).w
+	move.w	#-$B0,(Boss_Y_vel).w
 	move.b	#$F,collision_flags(a0)
 	move.w	x_pos(a0),sub2_x_pos(a0)
 	move.w	y_pos(a0),sub2_y_pos(a0)
@@ -119,7 +119,7 @@ Obj55_Main_Wait:
 	move.b	#0,(a2)
 +
 	addq.b	#2,boss_routine(a0)	; => Obj55_Main_Dive
-	move.w	#-$40,(Boss_Y_vel).w	; bob up a little before diving
+	move.w	#-$80,(Boss_Y_vel).w	; bob up a little before diving
 	jmp	Obj55_Main_End
 ; ===========================================================================
 ; does the hovering effect
@@ -143,7 +143,7 @@ Obj55_Main_Dive:
 	cmpi.w	#$28C,(Boss_Y_pos).w	; has boss reached initial destination (rising before diving)?
 	bhs.w	Obj55_Main_End		; if not, branch
 	move.w	#$28C,(Boss_Y_pos).w
-	move.w	#$80,(Boss_Y_vel).w
+	move.w	#$B0,(Boss_Y_vel).w
 	ori.b	#$40,Obj55_status(a0)	; set diving bit
 	jmp	Obj55_Main_End
 ; ===========================================================================
@@ -281,7 +281,7 @@ Obj55_LaserShooter_Init:
 	dbf	d2,-
 
 	move.b	#8,mainspr_childsprites(a0)
-	move.w	#-$80,(Boss_Y_vel).w
+	move.w	#-$B0,(Boss_Y_vel).w
 	move.b	#0,Obj55_laser_pos(a0)
 	move.b	#1,(Boss_CollisionRoutine).w
 	rts
@@ -294,7 +294,7 @@ Obj55_LaserShooter_Rise:
 	move.w	#$240,(Boss_Y_pos).w
 	move.w	#0,(Boss_Y_vel).w
 	move.b	#4,routine(a0)	; => Obj55_LaserShooter_ChooseTarget
-	move.w	#$80,(Boss_Countdown).w
+	move.w	#$40,(Boss_Countdown).w
 	move.b	#3,Obj55_shot_count(a0)	; prepare to shoot 3 lasers
 	jmp	Obj55_LaserShooter_End
 ; ===========================================================================
@@ -325,7 +325,7 @@ Obj55_LaserShooter_ChooseTarget:
 ; ===========================================================================
 ; loc_3330C:
 Obj55_LaserShooter_DoneShooting:
-	move.w	#$80,(Boss_Y_vel).w
+	move.w	#$B0,(Boss_Y_vel).w
 	move.b	#8,routine(a0)	; => Obj55_LaserShooter_Lower
 	jmp	Obj55_LaserShooter_End
 ; ===========================================================================
@@ -364,8 +364,8 @@ Obj55_LaserShooter_Fire:
 	move.b	#SndID_LaserBurst,d0
 	jsrto	(PlaySound).l, JmpTo11_PlaySound
 	move.b	#4,routine(a0)	; => Obj55_LaserShooter_ChooseTarget
-	move.w	#$28,(Boss_Countdown).w
-	move.w	#-$80,(Boss_Y_vel).w
+	move.w	#$14,(Boss_Countdown).w
+	move.w	#-$B0,(Boss_Y_vel).w
 	jmp	Obj55_LaserShooter_End
 ; ===========================================================================
 ; loc_33388:
@@ -396,12 +396,12 @@ Obj55_MoveTowardTarget:
 	move.w	(Boss_Countdown).w,d0
 	sub.w	(Boss_Y_pos).w,d0
 	bpl.s	Obj55_LaserShooter_MoveUp	; branch, if laser shooter is below target
-	move.w	#-$80,(Boss_Y_vel).w
+	move.w	#-$B0,(Boss_Y_vel).w
 	rts
 ; ===========================================================================
 ; loc_333D8:
 Obj55_LaserShooter_MoveUp:
-	move.w	#$80,(Boss_Y_vel).w
+	move.w	#$B0,(Boss_Y_vel).w
 	rts
 ; ===========================================================================
 ; loc_333E0:

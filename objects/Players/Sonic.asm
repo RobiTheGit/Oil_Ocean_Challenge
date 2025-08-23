@@ -2244,8 +2244,6 @@ CheckGameOver:
 	bge.w	return_1B31A
 	move.b	#8,routine(a0)	; => Obj01_Gone
 	move.w	#60,restart_countdown(a0)
-	addq.b	#1,(Update_HUD_lives).w	; update lives counter
-	subq.b	#1,(Life_count).w	; subtract 1 from number of lives
 	bne.s	Obj01_ResetLevel	; if it's not a game over, branch
 	move.w	#0,restart_countdown(a0)
 	move.l	#Obj39,(Reserved_object_3).w ; load Obj39 (game over text)

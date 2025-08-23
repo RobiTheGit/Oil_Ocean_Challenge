@@ -72,13 +72,6 @@ AddPoints:
 	move.l	d1,(a3)	; set score to #999999
 +
 	move.l	(a3),d0
-	cmp.l	(Next_Extra_life_score).w,d0
-	blo.s	+	; rts
-	addi.l	#5000,(Next_Extra_life_score).w
-	addq.b	#1,(Life_count).w
-	addq.b	#1,(Update_HUD_lives).w
-	move.w	#MusID_ExtraLife,d0
-	jmp	(PlayMusic).l
 ; ===========================================================================
 +	rts
 ; End of function AddPoints
@@ -107,13 +100,7 @@ AddPoints2:
 	move.l	d1,(a3)	; set score to #999999
 +
 	move.l	(a3),d0
-	cmp.l	(Next_Extra_life_score_2P).w,d0
-	blo.s	+	; rts
-	addi.l	#5000,(Next_Extra_life_score_2P).w
-	addq.b	#1,(Life_count_2P).w
-	addq.b	#1,(Update_HUD_lives_2P).w
-	move.w	#MusID_ExtraLife,d0
-	jmp	(PlayMusic).l
+
 ; ===========================================================================
 +	rts
 ; End of function AddPoints2
@@ -183,10 +170,6 @@ Hud_ChkTime:
 	bsr.w	Hud_Secs
 ; loc_40E38:
 Hud_ChkLives:
-	tst.b	(Update_HUD_lives).w	; does the lives counter need updating?
-	beq.s	Hud_ChkBonus	; if not, branch
-	clr.b	(Update_HUD_lives).w
-	bsr.w	Hud_Lives
 ; loc_40E46:
 Hud_ChkBonus:
 	tst.b	(Update_Bonus_score).w	; do time/ring bonus counters need updating?
@@ -454,7 +437,7 @@ loc_410B0:
 ; ===========================================================================
 
 loc_410BC:
-	bsr.w	Hud_Lives2
+	jsr	Hud_Lives2
 	move.l	#Art_Hud,d1 ; source addreses
 	move.w	#tiles_to_bytes(ArtTile_Art_HUD_Numbers_2P),d2 ; destination VRAM address
 	move.w	#tiles_to_bytes(22)/2,d3 ; DMA transfer length (in words)
@@ -741,78 +724,19 @@ Hud_ClrBonusLoop:
 
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
-; ---------------------------------------------------------------------------
-; Subroutine to load uncompressed lives counter patterns (Sonic)
-; ---------------------------------------------------------------------------
 
 ; sub_412D4:
 Hud_Lives2:
-	move.l	#vdpComm(tiles_to_bytes(ArtTile_ArtUnc_2p_life_counter_lives),VRAM,WRITE),d0
-	moveq	#0,d1
-	move.b	(Life_count_2P).w,d1
-	bra.s	loc_412EE
-; End of function Hud_Lives2
-
-; ---------------------------------------------------------------------------
-; Subroutine to load uncompressed lives counter patterns (Tails)
-; ---------------------------------------------------------------------------
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-; sub_412E2:
+	
 Hud_Lives:
-	move.l	#vdpComm(tiles_to_bytes(ArtTile_ArtNem_life_counter_lives),VRAM,WRITE),d0
-	moveq	#0,d1
-	move.b	(Life_count).w,d1
-
-loc_412EE:
-	lea_	Hud_10,a2
-	moveq	#1,d6
-	moveq	#0,d4
-	lea	Art_LivesNums(pc),a1
-; loc_412FA:
-Hud_LivesLoop:
-	move.l	d0,4(a6)
-	moveq	#0,d2
-	move.l	(a2)+,d3
--	sub.l	d3,d1
-	bcs.s	loc_4130A
-	addq.w	#1,d2
-	bra.s	-
-; ===========================================================================
-
-loc_4130A:
-	add.l	d3,d1
-	tst.w	d2
-	beq.s	loc_41314
-	move.w	#1,d4
-
-loc_41314:
-	tst.w	d4
-	beq.s	Hud_ClrLives
-
-loc_41318:
-	lsl.w	#5,d2
-	lea	(a1,d2.w),a3
-    rept 8
-	move.l	(a3)+,(a6)
-    endm
-
-loc_4132E:
-	addi.l	#hud_letter_vdp_delta,d0
-	dbf	d6,Hud_LivesLoop ; repeat 1 more time
 	rts
 ; ===========================================================================
 ; loc_4133A:
 Hud_ClrLives:
-	tst.w	d6
-	beq.s	loc_41318
-	moveq	#7,d5
+	rts
 ; loc_41340:
 Hud_ClrLivesLoop:
-	move.l	#0,(a6)
-	dbf	d5,Hud_ClrLivesLoop
-	bra.s	loc_4132E
+	rts
 ; End of function Hud_Lives
 
 ; ===========================================================================
