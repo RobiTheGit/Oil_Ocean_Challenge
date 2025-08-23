@@ -479,7 +479,7 @@ loc_A34C:
 	moveq	#0,d5
 	move.w	#0,(Camera_X_pos_diff).w
 	move.w	#$100,(Camera_Y_pos_diff).w
-	bra.w	SwScrl_DEZ
+	bra.w	SwScrl_Minimal
 ; ===========================================================================
 +
 	addq.b	#2,routine(a0)
