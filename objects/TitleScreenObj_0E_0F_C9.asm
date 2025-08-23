@@ -225,13 +225,7 @@ CyclingPal_TitleStar:
 CyclingPal_TitleStar_End
 
 word_13046:
-	dc.w  $108, $D0
-	dc.w  $100, $C0	; 2
-	dc.w   $F8, $B0	; 4
-	dc.w   $F6, $A6	; 6
-	dc.w   $FA, $9E	; 8
-	dc.w  $100, $9A	; $A
-	dc.w  $104, $99	; $C
+
 	dc.w  $108, $98	; $E
 word_13046_end
 ; ===========================================================================

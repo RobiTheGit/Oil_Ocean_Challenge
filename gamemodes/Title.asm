@@ -156,8 +156,6 @@ TitleScreen_Loop:
 
 	bsr.w	RunPLC_RAM
 	bsr.w	TailsNameCheat
-	tst.w	(Demo_Time_left).w
-	beq.w	TitleScreen_Demo
 	tst.b	(IntroSonic+objoff_33).w
 	beq.w	TitleScreen_Loop
 	move.b	(Ctrl_1_Press).w,d0
@@ -218,33 +216,6 @@ Set_Lives_and_Continues:
 ; ===========================================================================
 ; loc_3D2E:
 TitleScreen_Demo:
-	rts
-	move.b	#MusID_FadeOut,d0
-	bsr.w	PlaySound
-	move.w	(Demo_number).w,d0
-	andi.w	#7,d0
-	add.w	d0,d0
-	move.w	DemoLevels(pc,d0.w),d0
-	move.w	d0,(Current_ZoneAndAct).w
-	addq.w	#1,(Demo_number).w
-	cmpi.w	#(DemoLevels_End-DemoLevels)/2,(Demo_number).w
-	blo.s	+
-	move.w	#0,(Demo_number).w
-+
-	move.w	#1,(Demo_mode_flag).w
-	move.b	#GameModeID_Demo,(Game_Mode).w ; => Level (Demo mode)
-+
-	move.b	#3,(Life_count).w
-	move.b	#3,(Life_count_2P).w
-	moveq	#0,d0
-	move.w	d0,(Ring_count).w
-	move.l	d0,(Timer).w
-	move.l	d0,(Score).w
-	move.w	d0,(Ring_count_2P).w
-	move.l	d0,(Timer_2P).w
-	move.l	d0,(Score_2P).w
-	move.l	#5000,(Next_Extra_life_score).w
-	move.l	#5000,(Next_Extra_life_score_2P).w
 	rts
 ; ===========================================================================
 ; word_3DAC:
@@ -307,15 +278,15 @@ ArtNem_Player1VS2:	BINCLUDE	"art/nemesis/1Player2VS.bin"
 CopyrightText:
 	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + '@',0,0)	; (C)
 	dc.w  make_art_tile(ArtTile_VRAM_Start,0,0)	;
-	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + '1',0,0)	; 1
-	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + '9',0,0)	; 9
-	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + '9',0,0)	; 9
-	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + '2',0,0)	; 2
+	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + '2',0,0)	; 1
+	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + '0',0,0)	; 9
+	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + '2',0,0)	; 9
+	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + '5',0,0)	; 2
 	dc.w  make_art_tile(ArtTile_VRAM_Start,0,0)	;
-	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + 'S',0,0)	; S
-	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + 'E',0,0)	; E
-	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + 'G',0,0)	; G
-	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + 'A',0,0)	; A
+	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + 'R',0,0)	; S
+	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + 'O',0,0)	; E
+	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + 'B',0,0)	; G
+	dc.w  make_art_tile(ArtTile_ArtNem_FontStuff_TtlScr + 'I',0,0)	; A
 CopyrightText_End:
 
     charset ; Revert character set

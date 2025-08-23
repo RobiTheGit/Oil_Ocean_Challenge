@@ -41,7 +41,7 @@ Obj55_Init:
 	move.b	#0,mainspr_childsprites(a0)
 	addq.b	#2,boss_subtype(a0)	; => Obj55_Main
 	move.b	#$F,collision_flags(a0)
-	move.b	#8,OOZ_HitCount(a0)
+	move.b	#16,OOZ_HitCount(a0)
 	move.b	#8,boss_hitcount2(a0) ; this gets overlapped so it cant be used here but it gets used as a boss hit box the real hit count is OOZ_HitCount
 	move.b	#$40,mainspr_width(a0)
 	rts
