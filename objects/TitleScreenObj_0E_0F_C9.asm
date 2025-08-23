@@ -58,8 +58,8 @@ off_12E76:	offsetTable
 Obj0E_Sonic_Init:
 	addq.b	#2,routine_secondary(a0)
 	move.b	#5,mapping_frame(a0)
-	move.w	#$110,x_pixel(a0)
-	move.w	#$E0,y_pixel(a0)
+	move.w	#$108,x_pixel(a0)
+	move.w	#$98,y_pixel(a0)
 	lea	(IntroLargeStar).w,a1
 	move.l	#Obj0E,(a1) ; load obj0E (flashing intro stars) at $FFFFB0C0
 	move.b	#8,subtype(a1)				; large star
@@ -225,7 +225,12 @@ CyclingPal_TitleStar:
 CyclingPal_TitleStar_End
 
 word_13046:
-
+	dc.w  $108, $98	; $E
+	dc.w  $108, $98	; $E
+	dc.w  $108, $98	; $E
+	dc.w  $108, $98	; $E
+	dc.w  $108, $98	; $E
+	dc.w  $108, $98	; $E
 	dc.w  $108, $98	; $E
 word_13046_end
 ; ===========================================================================
