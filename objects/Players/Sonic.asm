@@ -2711,7 +2711,7 @@ SonAni_DeathBW:	dc.b $20,$12,$13,$FF
 	rev02even
 SonAni_Drown:	dc.b $20,$2F,$FF
 	rev02even
-SonAni_Death:	dc.b $20,$30,$2F,$FE, 0
+SonAni_Death:	dc.b $20,$30,$FF
 	rev02even
 SonAni_Hurt:	dc.b $40,$22,$FF
 	rev02even

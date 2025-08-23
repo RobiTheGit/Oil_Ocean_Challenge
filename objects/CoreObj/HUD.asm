@@ -222,10 +222,6 @@ loc_40EBE:
 	moveq	#0,d1
 	move.b	(Sprite_count).w,d1
 	bsr.w	Hud_Secs
-	tst.b	(Update_HUD_lives).w
-	beq.s	loc_40EDC
-	clr.b	(Update_HUD_lives).w
-	bsr.w	Hud_Lives
 
 loc_40EDC:
 	tst.b	(Update_Bonus_score).w
@@ -309,17 +305,7 @@ loc_40F90:
 	move.b	#9,(a1)
 
 loc_40FC8:
-	tst.b	(Update_HUD_lives).w
-	beq.s	loc_40FD6
-	clr.b	(Update_HUD_lives).w
-	bsr.w	Hud_Lives
-
 loc_40FD6:
-	tst.b	(Update_HUD_lives_2P).w
-	beq.s	loc_40FE4
-	clr.b	(Update_HUD_lives_2P).w
-	bsr.w	Hud_Lives2
-
 loc_40FE4:
 	move.b	(Update_HUD_timer).w,d0
 	or.b	(Update_HUD_timer_2P).w,d0
@@ -401,7 +387,6 @@ Hud_InitRings:
 ; loc_4106E:
 Hud_Base:
 	lea	(VDP_data_port).l,a6
-	bsr.w	Hud_Lives
 	tst.w	(Two_player_mode).w
 	bne.s	loc_410BC
 	move.l	#vdpComm(tiles_to_bytes(ArtTile_HUD_Score_E),VRAM,WRITE),(VDP_control_port).l
@@ -437,7 +422,6 @@ loc_410B0:
 ; ===========================================================================
 
 loc_410BC:
-	jsr	Hud_Lives2
 	move.l	#Art_Hud,d1 ; source addreses
 	move.w	#tiles_to_bytes(ArtTile_Art_HUD_Numbers_2P),d2 ; destination VRAM address
 	move.w	#tiles_to_bytes(22)/2,d3 ; DMA transfer length (in words)
