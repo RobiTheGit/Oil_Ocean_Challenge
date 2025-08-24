@@ -433,7 +433,7 @@ loc_410BC:
 
 ; byte_410D4:
 Hud_TilesBase:
-	dc.b "E       "
+	dc.b "E    00 "
 	dc.b "0:00"
 ; byte_410E0:
 ; Hud_TilesZero:
