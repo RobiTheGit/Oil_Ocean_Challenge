@@ -1576,7 +1576,8 @@ Current_ZoneAndAct:				; 2 bytes
 Current_Zone:			ds.b	1	; 1 byte
 Current_Act:			ds.b	1	; 1 byte
 Life_count:			ds.b	1
-				ds.b	3	; $FFFFFE13-$FFFFFE15 ; seems unused
+HUD_Enabled:	ds.b 1
+				ds.b	2	; $FFFFFE13-$FFFFFE15 ; seems unused
 
 Current_Special_StageAndAct:	; 2 bytes
 Current_special_stage:

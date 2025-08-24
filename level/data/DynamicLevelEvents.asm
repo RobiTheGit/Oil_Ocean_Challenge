@@ -1062,6 +1062,13 @@ LevEvents_OOZ2_Routine3:
 	bne.s	+
 	move.L	#Obj55,(a1) ; load obj55 (OOZ boss)
 +
+	move.w	#SndID_Explosion,d0
+	jsr	(PlaySound).l
+	moveq	#PalID_OOZ_B,d0
+	jsr	PalLoad_ForFade
+	jsr	Pal_FadeFromWhite
+
+
 	addq.b	#2,(Dynamic_Resize_Routine).w
 	move.w	#MusID_Boss,d0
 	jsrto	(PlayMusic).l, JmpTo3_PlayMusic
@@ -1075,6 +1082,7 @@ LevEvents_OOZ2_Routine4:
 	move.w	(Camera_X_pos).w,(Camera_Min_X_pos).w
 	move.w	(Camera_Max_X_pos).w,(Tails_Max_X_pos).w
 	move.w	(Camera_X_pos).w,(Tails_Min_X_pos).w
+	move.b	#GameModeID_TitleScreen,(Game_Mode).w ; => SegaScreen
 +
 	rts
 ; ===========================================================================

@@ -42,6 +42,8 @@ Obj55_Init:
 	addq.b	#2,boss_subtype(a0)	; => Obj55_Main
 	move.b	#$F,collision_flags(a0)
 	move.b	#16,OOZ_HitCount(a0)
+	move.l	#16,(Score).w
+	move.B	#1,(Update_HUD_score).w
 	move.b	#8,boss_hitcount2(a0) ; this gets overlapped so it cant be used here but it gets used as a boss hit box the real hit count is OOZ_HitCount
 	move.b	#$40,mainspr_width(a0)
 	rts
@@ -176,6 +178,8 @@ Obj55_HandleHits:
 	ori.b	#3,(a1)
 	ori.b	#$80,Obj55_status(a0)	; set boss hit bit
 	subq.b  #1,OOZ_HitCount(a0)
+	subq.l  #1,(Score).w
+	move.B	#1,(Update_HUD_score).w
 	bne.s    return_33192        ; if hit count is 0 then mark destroyed
         jmp	Boss_Defeat
 return_33192:

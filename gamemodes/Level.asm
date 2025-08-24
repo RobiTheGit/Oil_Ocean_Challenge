@@ -29,6 +29,8 @@ SubLoopPLCentry:
 ; ---------------------------------------------------------------------------
 ; loc_3EC4:
 Level:
+	clr.l  (Score).w
+	move.B	#1,(HUD_Enabled).w
 	bset	#GameModeFlag_TitleCard,(Game_Mode).w ; add $80 to screen mode (for pre level sequence)
 	tst.w	(Demo_mode_flag).w	; test the old flag for the credits demos (now unused)
 	bmi.s	+

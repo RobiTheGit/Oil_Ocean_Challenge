@@ -9,6 +9,8 @@ hud_letter_vdp_delta = vdpCommDelta(tiles_to_bytes(hud_letter_num_tiles))
 
 ; loc_40804:
 BuildHUD:
+	tst.B	(HUD_Enabled).w
+	beq.w	AddPoints2
 	tst.w	(Ring_count).w
 	beq.s	++	; blink ring count if it's 0
 	moveq	#0,d1
@@ -31,7 +33,11 @@ BuildHUD:
 	move.w	#128+16,d3	; set X pos
 	move.w	#128+136,d2	; set Y pos
 	lea	(HUD_MapUnc_40A9A).l,a1
-	movea.w	#make_art_tile(ArtTile_ArtNem_HUD,0,1),a3	; set art tile and flags
+	tst.l	(Score).w
+	bne.S	+
+	
+	lea	(HUD_MapUnc_NoBoss).l,a1
++	movea.w	#make_art_tile(ArtTile_ArtNem_HUD,0,1),a3	; set art tile and flags
 	add.w	d1,d1
 	adda.w	(a1,d1.w),a1
 	move.w	(a1)+,d1
@@ -48,12 +54,15 @@ BuildHUD:
 ; uses the art in VRAM from $D940 - $FC00
 HUD_MapUnc_40A9A:	BINCLUDE "mappings/sprite/hud_a.bin"
                  even
+HUD_MapUnc_NoBoss:	BINCLUDE "mappings/sprite/hud_no_boss.bin"
+                 even
 
 HUD_MapUnc_40BEA:	BINCLUDE "mappings/sprite/hud_b.bin"
 
                   even
 HUD_MapUnc_40C82:	BINCLUDE "mappings/sprite/hud_c.bin"
                     even
+
 ; ---------------------------------------------------------------------------
 ; Add points subroutine
 ; subroutine to add to Player 1's score
@@ -63,15 +72,7 @@ HUD_MapUnc_40C82:	BINCLUDE "mappings/sprite/hud_c.bin"
 
 ; sub_40D06:
 AddPoints:
-	move.b	#1,(Update_HUD_score).w
-	lea	(Score).w,a3
-	add.l	d0,(a3)	; add d0*10 to the score
-	move.l	#999999,d1
-	cmp.l	(a3),d1	; is #999999 higher than the score?
-	bhi.s	+	; if yes, branch
-	move.l	d1,(a3)	; set score to #999999
-+
-	move.l	(a3),d0
+
 ; ===========================================================================
 +	rts
 ; End of function AddPoints
@@ -87,19 +88,7 @@ AddPoints:
 
 ; sub_40D42:
 AddPoints2:
-	tst.w	(Two_player_mode).w
-	beq.s	AddPoints
-	cmpa.w	#MainCharacter,a3
-	beq.s	AddPoints
-	move.b	#1,(Update_HUD_score_2P).w
-	lea	(Score_2P).w,a3
-	add.l	d0,(a3)	; add d0*10 to the score
-	move.l	#999999,d1
-	cmp.l	(a3),d1	; is #999999 higher than the score?
-	bhi.s	+	; if yes, branch
-	move.l	d1,(a3)	; set score to #999999
-+
-	move.l	(a3),d0
+
 
 ; ===========================================================================
 +	rts
@@ -444,7 +433,7 @@ loc_410BC:
 
 ; byte_410D4:
 Hud_TilesBase:
-	dc.b "E      0"
+	dc.b "E       "
 	dc.b "0:00"
 ; byte_410E0:
 ; Hud_TilesZero:

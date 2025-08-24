@@ -437,7 +437,7 @@ Obj39_Dismiss:
 	move.b	#GameModeID_ContinueScreen,(Game_Mode).w ; => ContinueScreen
 	tst.b	(Continue_count).w
 	bne.s	Obj39_Check2PMode
-	move.b	#GameModeID_SegaScreen,(Game_Mode).w ; => SegaScreen
+	move.b	#GameModeID_TitleScreen,(Game_Mode).w ; => SegaScreen
 	bra.s	Obj39_Check2PMode
 ; ===========================================================================
 ; loc_14034:
@@ -731,7 +731,7 @@ loc_1428C:
 	move.w	(a1,d0.w),d0
 	tst.w	d0
 	bpl.s	loc_1429C
-	move.b	#GameModeID_SegaScreen,(Game_Mode).w ; => SegaScreen
+	move.b	#GameModeID_TitleScreen,(Game_Mode).w ; => SegaScreen
 	rts
 ; ===========================================================================
 
