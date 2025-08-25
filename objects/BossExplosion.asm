@@ -67,6 +67,7 @@ Obj58_MapUnc_2D50A:	BINCLUDE "mappings/sprite/obj58.bin"
 
 ;loc_2D57C
 Boss_HandleHits:
+
 	cmpi.b	#8,boss_routine(a0)	; is boss exploding or retreating?
 	bhs.s	return_2D5C2		; if yes, branch
 	tst.b	boss_hitcount2(a0)	; has boss run out of hits?
@@ -76,9 +77,10 @@ Boss_HandleHits:
 	tst.b	boss_invulnerable_time(a0)	; is boss invulnerable?
 	bne.s	+				; if yes, branch
 	move.b	#$20,boss_invulnerable_time(a0)	; make boss invulnerable
+	subq.l  #1,(Score).w
+	move.B	#1,(Update_HUD_score).w
 	move.w	#SndID_BossHit,d0	; play "boss hit" sound
 	jsr	(PlaySound).l
-
 
 +
 	; do palette flashing effect

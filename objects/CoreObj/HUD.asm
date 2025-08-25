@@ -35,7 +35,6 @@ BuildHUD:
 	lea	(HUD_MapUnc_40A9A).l,a1
 	tst.l	(Score).w
 	bne.S	+
-	
 	lea	(HUD_MapUnc_NoBoss).l,a1
 +	movea.w	#make_art_tile(ArtTile_ArtNem_HUD,0,1),a3	; set art tile and flags
 	add.w	d1,d1
@@ -433,7 +432,7 @@ loc_410BC:
 
 ; byte_410D4:
 Hud_TilesBase:
-	dc.b "E    00 "
+	dc.b "E     0 "
 	dc.b "0:00"
 ; byte_410E0:
 ; Hud_TilesZero:
