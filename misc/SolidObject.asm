@@ -505,9 +505,9 @@ loc_19B28:
 	jsr	(KillCharacter).l
 	movea.l	(sp)+,a0 ; load 0bj address
 	move.w	d6,d4
-	addi.b	#($10-p1_standing_bit+p1_touch_bottom_bit),d4
-	bset	d4,d6	; This sets bits 2 (Sonic) or 3 (Tails) of high word of d6
-	moveq	#-2,d4
+;	addi.b	#($10-p1_standing_bit+p1_touch_bottom_bit),d4
+;	bset	d4,d6	; This sets bits 2 (Sonic) or 3 (Tails) of high word of d6
+;	moveq	#-2,d4
 	rts
 ; ===========================================================================
 
