@@ -1554,6 +1554,9 @@ Sonic_UpdatePeelout:
     move.b  #0,peelout_flag(a0)
 	cmpi.w	#$600,inertia(a0)
 	bls.w	Obj01_Peelout_ResetScr
+	cmpi.w	#$1000,inertia(a0)
+	ble.S	+
+    move.w  #$1000,inertia(a0)
 +
     move.w  inertia(a0),d0
     subi.w  #$800,d0
@@ -1575,7 +1578,7 @@ Sonic_ChargingPeelout:      ; If still charging the dash...
 	moveq   #0,d0
     add.w    #$40,inertia(a0)     ; add $40 charge to peelout speed per frame
 	cmpi.w	#$1000,inertia(a0)
-	bne.S	+
+	ble.S	+
     move.w  #$1000,inertia(a0)
 +
     move.b  (Ctrl_1_Press_Logical).w,d0
