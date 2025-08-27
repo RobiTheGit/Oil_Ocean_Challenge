@@ -158,7 +158,7 @@ Status_OnObj        = 3
 Status_RollJump     = 4
 Status_Push         = 5
 Status_Underwater   = 6
-Status_Homing		= 7
+
 ; Elemental Shield DPLC variables
 ;LastLoadedDPLC      = $34
 ;Art_Address         = $38
