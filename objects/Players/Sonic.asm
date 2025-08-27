@@ -1257,35 +1257,132 @@ return_1AB36:
 	rts
 ; End of subroutine Sonic_JumpHeight
 Sonic_DoubleJump:
+Sonic_JumpMoves:
+	move.b	(Ctrl_1_Press_Logical).w,d0
+	andi.b	#button_B_mask,d0 ; is a jump button pressed?
+	beq.S	+
 	move.w	#-$580,y_vel(a0)	; bounce Sonic up, creating the double jump effect
 	clr.b	jumping(a0)
 	move.b	#1,double_jump_flag(a0)
 	move.w	#SndID_Jump,d0
 	jmp	(PlaySound).l
++
 
-Sonic_JumpMoves:
-	move.b	(Ctrl_1_Press_Logical).w,d0
-	andi.b	#button_B_mask,d0 ; is a jump button pressed?
-	bne.s	Sonic_DoubleJump
+Sonic_HomingAttack:
+
 	move.b	(Ctrl_1_Press_Logical).w,d0
 	andi.b	#button_C_mask,d0 ; is a jump button pressed?
-	bne.s	Sonic_Dash
+	beq.s	.nohoming
+	btst	#7,status(a0)
+	bne.S	.nohoming
+	bset    #7,status(a0)
+	move.w	#SndID_SpindashRelease,d0	; spindash zoom sound
+	jsr	(PlaySound).l
+	bsr.S	FindHomingTarget
+	beq.S	.dojumpdash
+	move.w	x_pos(a2),d1		; load X-pos of target object into d1
+	sub.w	x_pos(a0),d1		; subtract Sonic's X-pos from it
+	move.w	y_pos(a2),d2		; load Y-pos of target object into d1
+	sub.w	y_pos(a0),d2		; subtract Sonic's Y-pos from it
+	jsr	CalcAngle		; calculate the angle
+	jsr	CalcSine
+	asl.w	#3,d0		; multiply Y-speed by 8
+	asl.w	#3,d1		; multiply X-speed by 8
+	move.w	d0,y_vel(a0)	; set final result to Sonic's Y-speed
+	move.w	d1,x_vel(a0)	; set final result to Sonic's X-speed[
 	rts
-
-Sonic_Dash:
+.dojumpdash:
 	clr.b	jumping(a0)
 	move.b	#1,double_jump_flag(a0)
 	move.w	#$800,d0
 	btst	#Status_Facing,status(a0)		; is Sonic facing left?
-	beq.s	+				; if not, branch
+	beq.s	.right				; if not, branch
 	neg.w	d0					; reverse speed value, moving Sonic left
-+
+.right:
 	move.w	d0,x_vel(a0)		; apply velocity...
 	move.w	d0,ground_vel(a0)	; ...both ground and air
 	move.w	#0,y_vel(a0)		; kill y-velocity
-	move.w	#SndID_SpindashRelease,d0	; spindash zoom sound
-	jmp	(PlaySound).l
 
+
+.nohoming:
+	rts
+
+ResetHomingAttack:
+	btst	#7,status(a0)		; was the homing attack flag set?
+	beq.s	.nohoming		; if not, nothing to do
+	clr.w	x_vel(a0)		; clear Sonic's X-speed
+	move.w	#-$300,y_vel(a0)	; bounce Sonic upwards a little from the impact
+	bclr	#7,status(a0)		; reset homing attack flag so we can do another one
+.nohoming:
+	rts
+
+FindHomingTarget:
+	moveq	#-1,d4			; initialize closest object distance to maximum
+	movea.l	#0,a2
+	lea	(Dynamic_Object_RAM).w,a1
+	move.w	#(Dynamic_Object_RAM_End-Dynamic_Object_RAM)/object_size-1,d1
+.loop:
+	tst.B	(a1)
+	beq.S	.next
+	move.b	collision_flags(a1),d0
+	andi.b	#$3F,d0
+	cmpi.b	#6,d0			; is touch response $46 
+	beq.s	.targetfound		; if yes, branch
+	cmpi.b	#$E,d2			; is this object's collision type $E or lower?
+	bhi.s	.next			; if not, branch
+.targetfound:
+	; TODO check if the object is close enough to Sonic
+	moveq	#-1,d0			; set Z flag to indicate we found something
+.xpos:	
+	cmpi.w	#$100,d2		; is the X distance between Sonic and the object exceeding the maximum?
+	bhi.s	.next			; if yes, too far away, branch
+
+	move.w	y_pos(a1),d2		; copy target object's Y coordinate to d2
+	sub.w	y_pos(a0),d2		; subtract Sonic's Y coordinate from it
+	bpl.s	.ypos			; if result is positive, branch
+	neg.w	d2			; make the Y distance positive (abs)
+.ypos:	
+	cmpi.w	#$100,d2		; is the Y distance between Sonic and the object exceeding the maximum?
+	bhi.s	.next			; if yes, too far away, branch
+	move.w	x_pos(a1),d2		; copy target object's X coordinate to d2
+	sub.w	x_pos(a0),d2		; subtract Sonic's X coordinate from it
+	bpl.s	.objright		; branch if positive (d2 = positive if object is to the right of Sonic, negative if to the left)
+
+	; object is to the left of Sonic
+	btst	#0,status(a0)		; is Sonic looking to the left (towards the object)?
+	beq.s	.next			; if not, branch
+	bra.s	.correctdirection	; if yes, Sonic is looking at the object
+	
+.objright:
+	; object is to the right of Sonic
+	btst	#0,status(a0)		; is Sonic looking to the right (towards the object)?
+	bne.s	.next			; if not, branch
+.correctdirection:
+	move.w	x_pos(a1),d2		; copy target object's X coordinate to d2
+	sub.w	x_pos(a0),d2		; subtract Sonic's X coordinate from it
+	bpl.s	.xpos			; if result is positive, branch
+	neg.w	d2			; make the X distance positive (abs)
+	move.w	x_pos(a1),d2		; x_target
+	sub.w	x_pos(a0),d2		; x_sonic
+	muls.w	d2,d2			; squared
+	move.w	y_pos(a1),d3		; y_target
+	sub.w	y_pos(a0),d3		; y_sonic
+	muls.w	d3,d3			; squared
+	add.w	d2,d3			; d3 = (x_target - x_sonic)^2 + (y_target - y_sonic)^2
+	bpl.s	.checkcloser		; branch if the result is already positive
+	neg.w	d3			; make positive (abs)
+.checkcloser:
+	cmp.w	d3,d4			; is new distance smaller than a previously found target?
+	bhs.s	.next			; if not, branch
+	move.w	d3,d4			; remember distance for this object
+	movea.l	a1,a2			; remember address of the target object in a2
+
+.next
+	lea	object_size(a1),a1	; increase a1 to go to next object (i.e. +$40)
+	dbf	d1,.loop		; loop until we've gone through all objects
+	cmpi.l	#-1,d4
+.ret:
+	rts
 ; ---------------------------------------------------------------------------
 ; Subroutine called at the peak of a jump that transforms Sonic into Super Sonic
 ; if he has enough rings and emeralds
@@ -2056,6 +2153,7 @@ loc_121D8:
 		bclr	#1,status(a0)
 		bclr	#5,status(a0)
 		bclr	#4,status(a0)
+		bclr	#7,status(a0)
 		move.b	#0,obj_control(a0)
 		move.b	#0,jumping(a0)
 		move.w	#0,(Chain_Bonus_counter).w
