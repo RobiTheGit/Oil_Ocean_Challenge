@@ -1273,8 +1273,8 @@ Sonic_JumpMoves:
 Sonic_HomingAttack:
 	btst	#7,status(a0)
 	bne.S	.homeend
-	move.b	(Ctrl_1_Press_Logical).w,d0
-	and.b	#button_C_mask,d0
+	moveq	#button_C_mask,d0
+	and.b	(Ctrl_1_Press_Logical).w,d0
     beq.w   .homeend    ; if not, branch
 	bset	#7,status(a0)
 	move.w	#SndID_SpindashRelease,d0	; spindash zoom sound
@@ -1309,7 +1309,12 @@ FindHomingTarget:
     moveq    #(Dynamic_Object_RAM_End-Dynamic_Object_RAM)/object_size-1,d0
 .loop:
 	tst.l	(a1)			; is the current object even initialized? (i.e. ID is not 0)
-	beq.s	.next			; if it's a null object, go to next object
+	beq.w	.next			; if it's a null object, go to next object
+	move.L	(a1),d5
+	cmp.l	#Obj32,d5
+	beq.S	.targetfound
+	cmp.l	#Obj41,d5
+	beq.S	.targetfound	
 	move.b	collision_flags(a1),d1	; load collision type to d1
 	beq.s	.next			; if it has no collision type, invalid object
 	cmpi.b	#$E,d1			; is this object's collision type $E or lower (badnik)?
