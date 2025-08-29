@@ -1,4 +1,15 @@
-
+; ---------------------------------------------------------------------------
+; Object touch response subroutine - $20(a0) in the object RAM
+; collides Sonic with most objects (enemies, rings, monitors...) in the level
+; ---------------------------------------------------------------------------
+ResetHomingAttack:
+	btst	#7,status(a0)		; was the homing attack flag set?
+	beq.s	.nohoming		; if not, nothing to do
+	clr.w	x_vel(a0)		; clear Sonic's X-speed
+	move.w	#-$500,y_vel(a0)	; bounce Sonic upwards a little from the impact
+	bclr	#7,status(a0)		; reset homing attack flag so we can do another one
+.nohoming:
+	rts
 
 
 
@@ -248,6 +259,7 @@ Touch_Monitor:
 	subi.w	#$10,d0
 	cmp.w	y_pos(a1),d0
 	blo.s	return_3F78A
+	jsr	ResetHomingAttack
 	neg.w	y_vel(a0)	; reverse Sonic's y-motion
 	move.b	#1,jumping(a0)
 	clr.b	double_jump_flag(a0)
@@ -340,6 +352,7 @@ loc_3F802:
 loc_3F81C:
 	movea.w	a0,a3
 	jsr	AddPoints2
+	jsr	ResetHomingAttack
 	move.L	#Obj27,(a1) ; load obj
 	move.b	#0,routine(a1)
 	tst.w	y_vel(a0)
