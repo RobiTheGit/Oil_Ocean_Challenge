@@ -1324,14 +1324,14 @@ FindHomingTarget:
 	sub.w	x_pos(a0),d1		; subtract Sonic's X coordinate from it
 	bpl.s	.xpos			; if result is positive, branch
 	neg.w	d1			; make the X distance positive (abs)
-.xpos:	cmpi.w	#$A0,d1		; is the X distance between Sonic and the object exceeding the maximum?
+.xpos:	cmpi.w	#$150,d1		; is the X distance between Sonic and the object exceeding the maximum?
 	bhi.s	.next			; if yes, too far away, branch
 
 	move.w	y_pos(a1),d1		; copy target object's Y coordinate to d1
 	sub.w	y_pos(a0),d1		; subtract Sonic's Y coordinate from it
 	bpl.s	.ypos			; if result is positive, branch
 	neg.w	d1			; make the Y distance positive (abs)
-.ypos:	cmpi.w	#$A0,d1		; is the Y distance between Sonic and the object exceeding the maximum?
+.ypos:	cmpi.w	#$150,d1		; is the Y distance between Sonic and the object exceeding the maximum?
 	bhi.s	.next			; if yes, too far away, branch
 
 	move.w	x_pos(a1),d1		; copy target object's X coordinate to d1
