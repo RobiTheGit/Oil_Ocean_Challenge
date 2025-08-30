@@ -8,7 +8,7 @@ OOZ_Header:
 	smpsHeaderFM        OOZ_FM1,	$DC, $0C
 	smpsHeaderFM        OOZ_FM2,	$F4, $09
 	smpsHeaderFM        OOZ_FM3,	$DC, $09
-	smpsHeaderFM        OOZ_FM4,	$F4, $10
+	smpsHeaderFM        OOZ_FM4,	$DC, $10
 	smpsHeaderFM        OOZ_FM5,	$00, $10
 	smpsHeaderPSG       OOZ_PSG1,	$D0, $00, $04, $00
 	smpsHeaderPSG       OOZ_PSG2,	$D0, $00, $04, $00
@@ -278,10 +278,14 @@ OOZ_DAC:
 	dc.b	dSnare1, $06, dCrash, $30, dSnare1, dSnare1, $2A, dCrash, $06
 
 OOZ_Loop00:
-	dc.b	dHiTom, $03, dKick, dKick, nRst, dSnare, $09, $06, dKick, $03, dKick, nRst
+	dc.b	dCrash, $0C, dSnare, $09, $06, dKick, $03, dKick, nRst
 	dc.b	dSnare, $06, dKick, $03, nRst, dKick, dKick, dKick, nRst, dSnare, $09, $06
 	dc.b	dKick, $03, dKick, nRst, dSnare, $06, $03, $03
-	smpsLoop            $00, $0A, OOZ_Loop00
+	dc.b	dChina, $0C, dSnare, $09, $06, dKick, $03, dKick, nRst
+	dc.b	dSnare, $06, dKick, $03, nRst, dKick, dKick, dKick, nRst, dSnare, $09, $06
+	dc.b	dKick, $03, dKick, nRst, dSnare, $06, $03, $03
+
+	smpsLoop            $00, $05, OOZ_Loop00
 	dc.b	dCrash, $24, dSnare, $03, $03, dCrash, $06
 	smpsJump            OOZ_Loop00
 
@@ -322,6 +326,7 @@ OOZ_Voices:
 	smpsVcDecayLevel    $0F, $0F, $0F, $0F
 	smpsVcReleaseRate   $07, $08, $09, $09
 	smpsVcTotalLevel    $00, $1F, $2F, $29
+
 ;Deflemask Clean Electric Guitar
 ;	Voice $02
 ;	$01
