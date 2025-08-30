@@ -1317,7 +1317,7 @@ FindHomingTarget:
 	beq.S	.targetfound	
 	move.b	collision_flags(a1),d1	; load collision type to d1
 	beq.s	.next			; if it has no collision type, invalid object
-	cmpi.b	#$E,d1			; is this object's collision type $E or lower (badnik)?
+	cmpi.b	#$F,d1			; is this object's collision type $E or lower (badnik)?
 	bls.s	.targetfound		; if yes, target found
 	cmpi.b	#$46,d1			; is this a monitor?
 	bne.s	.next			; if not, branch
