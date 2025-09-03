@@ -2249,18 +2249,18 @@ LevSel_MappingOffsets:
 		dc.w planeLocH28($16,$12)
 
 LevelSelectText:
-		levselstr "EMERALD HILL"
-		levselstr "CHEMICAL PLANT"
-		levselstr "AQUATIC RUIN"
-		levselstr "CASINO NIGHT"
-		levselstr "HILL TOP"
-		levselstr "MYSTIC CAVE"
+		levselstr "BLUE HILL"
+		levselstr "MILK PLACE"
+		levselstr "RUINED PLACE"
+		levselstr "UBER UNTER"
+		levselstr "LAVA TOP"
+		levselstr "ERAZOR" 
 		levselstr "OIL OCEAN"
-		levselstr "METROPOLIS"
-		levselstr "SKY CHASE"
-		levselstr "WING FORTRESS"
-		levselstr "DEATH EGG"
-		levselstr "SPECIAL STAGE"
+		levselstr "PLACE"
+		levselstr "PLACE"
+		levselstr "PROJEKT 225"
+		levselstr "FINALOR"
+		levselstr "SSS.COURSE"
 		levselstr "SOUND TEST  *"
 		even
 ; ===========================================================================
