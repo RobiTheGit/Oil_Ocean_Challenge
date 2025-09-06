@@ -177,6 +177,9 @@ Obj55_HandleHits:
 	andi.b	#$F0,(a1)
 	ori.b	#3,(a1)
 	ori.b	#$80,Obj55_status(a0)	; set boss hit bit
+	jsr	ResetHomingAttack
+	move.w	#$28,(DEZ_Shake_Timer).w
+	move.B	#1,(Screen_Shaking_Flag).w	
 	subq.b  #1,OOZ_HitCount(a0)
 	bne.s    return_33192        ; if hit count is 0 then mark destroyed
     jmp	Boss_Defeat

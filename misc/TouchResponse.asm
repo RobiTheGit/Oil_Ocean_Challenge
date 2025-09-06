@@ -260,7 +260,7 @@ Touch_Monitor:
 	cmp.w	y_pos(a1),d0
 	blo.s	return_3F78A
 	jsr	ResetHomingAttack
-	move.w	#5,(DEZ_Shake_Timer).w
+	move.w	#$20,(DEZ_Shake_Timer).w
 	move.B	#1,(Screen_Shaking_Flag).w	
 	neg.w	y_vel(a0)	; reverse Sonic's y-motion
 	move.b	#1,jumping(a0)
@@ -282,6 +282,9 @@ loc_3F768:
 	cmpi.b	#AniIDSonAni_Roll,anim(a0)
 	bne.s	return_3F78A
 	neg.w	y_vel(a0)	; reverse Sonic's y-motion
+	jsr	ResetHomingAttack
+	move.w	#$20,(DEZ_Shake_Timer).w
+	move.B	#1,(Screen_Shaking_Flag).w	
 	move.b	#1,jumping(a0)
 	clr.b	double_jump_flag(a0)
 	move.b	#4,routine(a1)
@@ -354,7 +357,7 @@ loc_3F802:
 loc_3F81C:
 	movea.w	a0,a3
 	jsr	AddPoints2
-	move.w	#5,(DEZ_Shake_Timer).w
+	move.w	#$20,(DEZ_Shake_Timer).w
 	move.B	#1,(Screen_Shaking_Flag).w
 	jsr	ResetHomingAttack
 	move.L	#Obj27,(a1) ; load obj
@@ -918,7 +921,7 @@ loc_3FCA4:
 	neg.w	x_vel(a0)
 	neg.w	y_vel(a0)
 	jsr	ResetHomingAttack
-	move.w	#5,(DEZ_Shake_Timer).w
+	move.w	#$10,(DEZ_Shake_Timer).w
 	move.B	#1,(Screen_Shaking_Flag).w
 	move.b	#1,jumping(a0)
 	clr.b	double_jump_flag(a0)

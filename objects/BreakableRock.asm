@@ -97,6 +97,8 @@ Obj32_SupportingSidekick:
 Obj32_Destroy:
 	jsr	SingleObjLoad
 	bne.s	+
+	move.w	#$20,(DEZ_Shake_Timer).w
+	move.B	#1,(Screen_Shaking_Flag).w
 	move.l	#Obj27,(a1) ; load obj27
 	addq.b	#2,routine(a1)
 	move.w	(MainCharacter+x_pos).w,x_pos(a1)
