@@ -1110,14 +1110,14 @@ SwScrl_OOZ:
 	move.w	#$DF,d6
 	add.w	d6,d1
 	move.w	d7,d0
-	bsr.s	OOZ_BGScroll_Lines
-	bsr.s	OOZ_BGScroll_MediumClouds
-	bsr.s	OOZ_BGScroll_SlowClouds
-	bsr.s	OOZ_BGScroll_FastClouds
+	bsr.w	OOZ_BGScroll_Lines
+	bsr.w	OOZ_BGScroll_MediumClouds
+	bsr.w	OOZ_BGScroll_SlowClouds
+	bsr.w	OOZ_BGScroll_FastClouds
 	move.w	d7,d0
 	asr.w	#4,d0
 	moveq	#6,d1
-	bsr.s	OOZ_BGScroll_Lines
+	bsr.w	OOZ_BGScroll_Lines
 	move.b	(Vint_runcount+3).w,d1
 	andi.w	#7,d1
 	bne.s	+
@@ -1136,14 +1136,34 @@ SwScrl_OOZ:
 	bmi.s	+	; rts
 	dbf	d1,-
 
-	bsr.s	OOZ_BGScroll_MediumClouds
-	bsr.s	OOZ_BGScroll_SlowClouds
-	bsr.s	OOZ_BGScroll_FastClouds
-	bsr.s	OOZ_BGScroll_SlowClouds
-	bsr.s	OOZ_BGScroll_MediumClouds
+	bsr.w	OOZ_BGScroll_MediumClouds
+	bsr.w	OOZ_BGScroll_SlowClouds
+	bsr.w	OOZ_BGScroll_FastClouds
+	bsr.w	OOZ_BGScroll_SlowClouds
+	bsr.w	OOZ_BGScroll_MediumClouds
 	move.w	d7,d0
 	moveq	#$47,d1
-	bsr.s	OOZ_BGScroll_Lines
+	bsr.w	OOZ_BGScroll_Lines
+	moveq	#0,d2
+
+	tst.b	(Screen_Shaking_Flag).w
+	beq.s	++	; rts
+	subq.w	#1,(DEZ_Shake_Timer).w
+	bpl.s	+
+	clr.b	(Screen_Shaking_Flag).w
++
+	move.w	(Timer_frames).w,d0
+	andi.w	#$3F,d0
+	lea_	SwScrl_RippleData,a1
+	lea	(a1,d0.w),a1
+	moveq	#0,d0
+	move.b	(a1)+,d0
+	add.w	d0,(Vscroll_Factor_FG).w
+	add.w	d0,(Vscroll_Factor_BG).w
+	add.w	d0,(Camera_Y_pos_copy).w
+	move.b	(a1)+,d2
+	add.w	d2,(Camera_X_pos_copy).w
+
 +	rts
 
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
