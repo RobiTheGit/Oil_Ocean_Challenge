@@ -2332,7 +2332,7 @@ TextOptScr_SonicAlone:		menutxt	"SONIC ALONE    "	; byte_97FC:
 TextOptScr_MilesAlone:		menutxt	"MILES ALONE    "	; byte_980C:
 TextOptScr_TailsAlone:		menutxt	"TAILS ALONE    "	; byte_981C:
 
-TextOptScr_VsModeItems:		menutxt	"WHY ARE YOU POKING"	; byte_982C:
+TextOptScr_VsModeItems:		menutxt	"WHY YOU POKING "	; byte_982C:
 TextOptScr_AllKindsItems:	menutxt	"AROUND HERE YOU"	; byte_983E:
 TextOptScr_TeleportOnly:	menutxt	"CANT BE HERE   "	; byte_984E:
 
