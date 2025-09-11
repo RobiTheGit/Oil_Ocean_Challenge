@@ -27,6 +27,8 @@ Obj58_Init:
 	move.b	#$C,width_pixels(a0)
 	move.b	#7,anim_frame_duration(a0)
 	move.b	#0,mapping_frame(a0)
+   	 move.w    #$28,(DEZ_Shake_Timer).w
+   	 move.B    #1,(Screen_Shaking_Flag).w
 	move.w	#SndID_BossExplosion,d0
 	jmp	(PlaySound).l
 ; ===========================================================================
