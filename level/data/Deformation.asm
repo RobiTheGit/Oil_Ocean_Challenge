@@ -26,120 +26,30 @@ InitCameraValues:
 ; ===========================================================================
 ; off_C296:
 InitCam_Index: zoneOrderedOffsetTable 2,1
-	zoneOffsetTableEntry.w InitCam_EHZ
-	zoneOffsetTableEntry.w InitCam_Null0	; 1
-	zoneOffsetTableEntry.w InitCam_WZ	; 2
-	zoneOffsetTableEntry.w InitCam_Null0	; 3
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
 	zoneOffsetTableEntry.w InitCam_Std	; 4 MTZ
 	zoneOffsetTableEntry.w InitCam_Std	; 5 MTZ3
-	zoneOffsetTableEntry.w InitCam_Null1	; 6
-	zoneOffsetTableEntry.w InitCam_HTZ	; 7
-	zoneOffsetTableEntry.w InitCam_HPZ	; 8
-	zoneOffsetTableEntry.w InitCam_Null2	; 9
-	zoneOffsetTableEntry.w InitCam_OOZ	; 10
-	zoneOffsetTableEntry.w InitCam_MCZ	; 11
-	zoneOffsetTableEntry.w InitCam_CNZ	; 12
-	zoneOffsetTableEntry.w InitCam_CPZ	; 13
-	zoneOffsetTableEntry.w InitCam_Null3	; 14
-	zoneOffsetTableEntry.w InitCam_ARZ	; 15
-	zoneOffsetTableEntry.w InitCam_SCZ	; 16
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	; 10
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
+	zoneOffsetTableEntry.w InitCam_Std	
     zoneTableEnd
-; ===========================================================================
-;loc_C2B8:
-InitCam_EHZ:
-	clr.l	(Camera_BG_X_pos).w
-	clr.l	(Camera_BG_Y_pos).w
-	clr.l	(Camera_BG2_Y_pos).w
-	clr.l	(Camera_BG3_Y_pos).w
-	lea	(TempArray_LayerDef).w,a2
-	clr.l	(a2)+
-	clr.l	(a2)+
-	clr.l	(a2)+
-	clr.l	(Camera_BG_X_pos_P2).w
-	clr.l	(Camera_BG_Y_pos_P2).w
-	clr.l	(Camera_BG2_Y_pos_P2).w
-	clr.l	(Camera_BG3_Y_pos_P2).w
-	rts
-; ===========================================================================
-; wtf:
-InitCam_Null0:
-    if gameRevision=0
-	rts
-    endif
-; ===========================================================================
-; Wood_Zone_BG:
-InitCam_WZ:
-    if gameRevision=0
-	asr.w	#2,d0
-	addi.w	#$400,d0
-	move.w	d0,(Camera_BG_Y_pos).w
-	asr.w	#3,d1
-	move.w	d1,(Camera_BG_X_pos).w
-	rts
-    endif
-; ===========================================================================
-;loc_C2E4:
+
 InitCam_Std:
-	asr.w	#2,d0
-	move.w	d0,(Camera_BG_Y_pos).w
-	asr.w	#3,d1
-	move.w	d1,(Camera_BG_X_pos).w
-	rts
-; ===========================================================================
-;return_C2F2:
-InitCam_Null1:
-	rts
-; ===========================================================================
-;loc_C2F4:
-InitCam_HTZ:
-	clr.l	(Camera_BG_X_pos).w
-	clr.l	(Camera_BG_Y_pos).w
-	clr.l	(Camera_BG2_Y_pos).w
-	clr.l	(Camera_BG3_Y_pos).w
-	lea	(TempArray_LayerDef).w,a2
-	clr.l	(a2)+
-	clr.l	(a2)+
-	clr.l	(a2)+
-	clr.l	(Camera_BG_X_pos_P2).w
-	clr.l	(Camera_BG_Y_pos_P2).w
-	clr.l	(Camera_BG2_Y_pos_P2).w
-	clr.l	(Camera_BG3_Y_pos_P2).w
-	rts
-; ===========================================================================
-; Hidden_Palace_Zone_BG:
-InitCam_HPZ:
-    if gameRevision=0
-	asr.w	#1,d0
-	move.w	d0,(Camera_BG_Y_pos).w
-	clr.l	(Camera_BG_X_pos).w
-	rts
-    endif
-; ===========================================================================
-; Leftover Spring Yard Zone code from Sonic 1
 
-; Unknown_Zone_BG:
-;InitCam_SYZ:
-    if gameRevision=0
-	asl.l	#4,d0
-	move.l	d0,d2
-	asl.l	#1,d0
-	add.l	d2,d0
-	asr.l	#8,d0
-	addq.w	#1,d0
-	move.w	d0,(Camera_BG_Y_pos).w
-	clr.l	(Camera_BG_X_pos).w
-	rts
-    endif
-
-; ===========================================================================
-;return_C320:
-InitCam_Null2:
-	rts
-; ===========================================================================
-;loc_C322:
 InitCam_OOZ:
 	lsr.w	#3,d0
-	addi.w	#$50,d0
+	addi.w	#$70,d0
 	move.w	d0,(Camera_BG_Y_pos).w
 	clr.l	(Camera_BG_X_pos).w
 	clr.l	(Camera_BG2_Y_pos).w
@@ -149,77 +59,7 @@ InitCam_OOZ:
 	clr.l	(a2)+
 	clr.l	(a2)+
 	rts
-; ===========================================================================
-;loc_C332:
-InitCam_MCZ:
-	clr.l	(Camera_BG_X_pos).w
-	clr.l	(Camera_BG_X_pos_P2).w
-	tst.b	(Current_Act).w
-	bne.s	+
-	divu.w	#3,d0
-	subi.w	#$140,d0
-	move.w	d0,(Camera_BG_Y_pos).w
-	move.w	d0,(Camera_BG_Y_pos_P2).w
-	rts
-; ===========================================================================
-+
-	divu.w	#6,d0
-	subi.w	#$10,d0
-	move.w	d0,(Camera_BG_Y_pos).w
-	move.w	d0,(Camera_BG_Y_pos_P2).w
-	rts
-; ===========================================================================
-;loc_C364:
-InitCam_CNZ:
-	clr.l	(Camera_BG_X_pos).w
-	clr.l	(Camera_BG_Y_pos).w
-	clr.l	(Camera_BG_Y_pos_P2).w
-	rts
-; ===========================================================================
-;loc_C372:
-InitCam_CPZ:
-	lsr.w	#2,d0
-	move.w	d0,(Camera_BG_Y_pos).w
-	move.w	d0,(Camera_BG_Y_pos_P2).w
-	lsr.w	#1,d1
-	move.w	d1,(Camera_BG2_X_pos).w
-	lsr.w	#2,d1
-	move.w	d1,(Camera_BG_X_pos).w
-	rts
-; ===========================================================================
-;return_C38A:
-InitCam_Null3:
-	rts
-; ===========================================================================
-;loc_C38C:
-InitCam_ARZ:
-	tst.b	(Current_Act).w
-	beq.s	+
-	subi.w	#$E0,d0
-	lsr.w	#1,d0
-	move.w	d0,(Camera_BG_Y_pos).w
-	bra.s	loc_C3A6
-; ===========================================================================
-+
-	subi.w	#$180,d0
-	move.w	d0,(Camera_BG_Y_pos).w
 
-loc_C3A6:
-	muls.w	#$119,d1
-	asr.l	#8,d1
-	move.w	d1,(Camera_BG_X_pos).w
-	move.w	d1,(Camera_ARZ_BG_X_pos).w
-	clr.w	(Camera_BG_X_pos+2).w
-	clr.w	(Camera_ARZ_BG_X_pos+2).w
-	clr.l	(Camera_BG2_Y_pos).w
-	clr.l	(Camera_BG3_Y_pos).w
-	rts
-; ===========================================================================
-;loc_C3C6:
-InitCam_SCZ:
-	clr.l	(Camera_BG_X_pos).w
-	clr.l	(Camera_BG_Y_pos).w
-	rts
 
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 ; sub_C3D0:
@@ -336,7 +176,7 @@ SwScrl_Index: zoneOrderedOffsetTable 2,1	; JmpTbl_SwScrlMgr
 	zoneOffsetTableEntry.w SwScrl_Minimal	; $07
 	zoneOffsetTableEntry.w SwScrl_Minimal	; $08
 	zoneOffsetTableEntry.w SwScrl_Minimal	; $09
-	zoneOffsetTableEntry.w SwScrl_OOZ	; $0A
+	zoneOffsetTableEntry.w SwScrl_Minimal	; $0A
 	zoneOffsetTableEntry.w SwScrl_Minimal	; $0B
 	zoneOffsetTableEntry.w SwScrl_Minimal	; $0C
 	zoneOffsetTableEntry.w SwScrl_Minimal	; $0D
@@ -393,132 +233,6 @@ SwScrl_RippleData:
 	dc.b   1,  2,  1,  3,  1,  2,  2,  1,  2,  3,  1,  2,  1,  2,  0,  0; 48
 	dc.b   2,  0,  3,  2,  2,  3,  2,  2,  1,  3,  0,  0,  1,  0,  1,  3; 64
 	dc.b   1,  2	; 66
-
-; loc_CC66:
-SwScrl_OOZ:
-	move.w	(Camera_X_pos_diff).w,d0
-	ext.l	d0
-	asl.l	#5,d0
-	add.l	d0,(Camera_BG_X_pos).w
-	move.w	(Camera_Y_pos_diff).w,d0
-	ext.l	d0
-	asl.l	#5,d0
-	move.l	(Camera_BG_Y_pos).w,d3
-	add.l	d3,d0
-	moveq	#4,d6
-	bsr.w	SetVertiScrollFlagsBG2
-	move.w	(Camera_BG_Y_pos).w,(Vscroll_Factor_BG).w
-	jsr	OOZ_ScreenShake
-
-+
-	lea	(Horiz_Scroll_Buf+$380).w,a1
-	move.w	(Camera_X_pos).w,d0
-	neg.w	d0
-	swap	d0
-	move.w	(Camera_BG_X_pos).w,d7
-	neg.w	d7
-	move.w	(Camera_BG_Y_pos).w,d1
-	subi.w	#$50,d1
-	bcc.s	+
-	moveq	#0,d1
-+
-	subi.w	#$B0,d1
-	bcs.s	+
-	moveq	#0,d1
-+
-	move.w	#$DF,d6
-	add.w	d6,d1
-	move.w	d7,d0
-	bsr.w	OOZ_BGScroll_Lines
-	bsr.w	OOZ_BGScroll_MediumClouds
-	bsr.w	OOZ_BGScroll_SlowClouds
-	bsr.w	OOZ_BGScroll_FastClouds
-	move.w	d7,d0
-	asr.w	#4,d0
-	moveq	#6,d1
-	bsr.w	OOZ_BGScroll_Lines
-	move.b	(Vint_runcount+3).w,d1
-	andi.w	#7,d1
-	bne.s	+
-	subq.w	#1,(TempArray_LayerDef).w
-+
-	move.w	(TempArray_LayerDef).w,d1
-	andi.w	#$1F,d1
-	lea	SwScrl_RippleData(pc),a2
-	lea	(a2,d1.w),a2
-
-	moveq	#$20,d1
--	move.b	(a2)+,d0
-	ext.w	d0
-	move.l	d0,-(a1)
-	subq.w	#1,d6
-	bmi.s	+	; rts
-	dbf	d1,-
-
-	bsr.w	OOZ_BGScroll_MediumClouds
-	bsr.w	OOZ_BGScroll_SlowClouds
-	bsr.w	OOZ_BGScroll_FastClouds
-	bsr.w	OOZ_BGScroll_SlowClouds
-	bsr.w	OOZ_BGScroll_MediumClouds
-	move.w	d7,d0
-	moveq	#$47,d1
-	bsr.w	OOZ_BGScroll_Lines
-
-	moveq	#0,d2
-
-
-+	rts
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-;sub_CD0A
-OOZ_BGScroll_FastClouds:
-	move.w	d7,d0
-	asr.w	#2,d0
-	bra.s	+
-; End of function OOZ_BGScroll_FastClouds
-
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-;sub_CD10
-OOZ_BGScroll_MediumClouds:
-	move.w	d7,d0
-	asr.w	#3,d0
-	bra.s	+
-; End of function OOZ_BGScroll_MediumClouds
-
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-;sub_CD16
-OOZ_BGScroll_SlowClouds:
-	move.w	d7,d0
-	asr.w	#4,d0
-
-+
-	moveq	#7,d1
-; End of function OOZ_BGScroll_SlowClouds
-
-
-; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
-
-; Scrolls min(d6,d1+1) lines by an (constant) amount specified in d0
-
-;sub_CD1C
-OOZ_BGScroll_Lines:
-	move.l	d0,-(a1)
-	subq.w	#1,d6
-	bmi.s	+
-	dbf	d1,OOZ_BGScroll_Lines
-
-	rts
-; ===========================================================================
-+
-	addq.l	#4,sp
-	rts
-; End of function OOZ_BGScroll_Lines
-
 ; ===========================================================================
 OOZ_ScreenShake:
 	tst.b	(Screen_Shaking_Flag).w
@@ -536,8 +250,8 @@ OOZ_ScreenShake:
 	lea	(a1,d0.w),a1
 	moveq	#0,d0
 	move.b	(a1)+,d0
-	lsl.w	#2,d0
-;	add.w	d0,(Vscroll_Factor_BG).w
+	add.w	d0,d0
+	add.w	d0,(Vscroll_Factor_BG).w
 	add.w	d0,(Vscroll_Factor_FG).w
 +	rts
 
@@ -545,26 +259,25 @@ OOZ_ScreenShake:
 SwScrl_SCZ:
 ; loc_D666:
 SwScrl_Minimal:
-	move.w	(Camera_X_pos_diff).w,d4
-	ext.l	d4
-	asl.l	#5,d4
 	move.w	(Camera_Y_pos_diff).w,d5
 	ext.l	d5
-	asl.l	#6,d5
-	bsr.w	SetHorizVertiScrollFlagsBG
+	asl.l	#2,d5
+	bsr.w	SetVertiScrollFlagsBG
 	move.w	(Camera_BG_Y_pos).w,(Vscroll_Factor_BG).w
-		jsr	OOZ_ScreenShake
+	jsr	OOZ_ScreenShake
 	lea	(Horiz_Scroll_Buf).w,a1
-	move.w	#bytesToLcnt($380),d1
 	move.w	(Camera_X_pos).w,d0
 	neg.w	d0
+	move.w	d0,d2
 	swap	d0
-	move.w	(Camera_BG_X_pos).w,d0
-	neg.w	d0
+	move.w	#0,d0
+
+	move.w	#bytesToLcnt($380),d1
+	move.w	d2,d0
+	asr.w	#4,d0
 
 -	move.l	d0,(a1)+
 	dbf	d1,-
-
 	rts
 ; ===========================================================================
 ; unused...
