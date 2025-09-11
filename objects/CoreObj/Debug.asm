@@ -4,6 +4,7 @@
 ; ---------------------------------------------------------------------------
 ; loc_41A78:
 DebugMode:
+	rts
 	moveq	#0,d0
 	move.b	(Debug_placement_mode).w,d0
 	move.w	Debug_Index(pc,d0.w),d1

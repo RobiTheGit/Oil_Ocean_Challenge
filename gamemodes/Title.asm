@@ -128,10 +128,6 @@ TitleScreen:
 	ori.b	#$40,d0
 	move.w	d0,(VDP_control_port).l
 	bsr.w	Pal_FadeFromBlack
-	; cheat code enable remove when you release your hack
-	move.b #1,(Level_select_flag).w
-	move.b #1,(Slow_motion_flag).w
-	move.b #1,(Debug_options_flag).w
 
 ; loc_3C14:
 TitleScreen_Loop:
