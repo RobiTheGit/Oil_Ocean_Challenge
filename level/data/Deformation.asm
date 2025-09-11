@@ -565,29 +565,8 @@ SwScrl_OOZ:
 	moveq	#4,d6
 	bsr.w	SetVertiScrollFlagsBG2
 	move.w	(Camera_BG_Y_pos).w,(Vscroll_Factor_BG).w
+	jsr	OOZ_ScreenShake
 
-	tst.b	(Screen_Shaking_Flag).w
-	beq.s	++	; rts
-	subq.w	#1,(DEZ_Shake_Timer).w
-	bpl.s	+
-	clr.b	(Screen_Shaking_Flag).w
-+
-
-	move.b	#SndID_BossExplosion,d0
-	jsr	(PlaySound).l
-	move.w	(Timer_frames).w,d0
-	andi.w	#$3F,d0
-	lea_	SwScrl_RippleData,a1
-	lea	(a1,d0.w),a1
-	moveq	#0,d0
-	move.b	(a1)+,d0
-	add.w	d0,(Vscroll_Factor_FG).w
-	add.w	d0,(Vscroll_Factor_FG).w
-	;add.w	d0,(Vscroll_Factor_BG).w ;removed until I can get the background to not distort
-	;add.w	d0,(Vscroll_Factor_BG).w ;removed until I can get the background to not distort	
-	add.w	d0,(Camera_Y_pos_copy).w
-	move.b	(a1)+,d2
-	add.w	d2,(Camera_X_pos_copy).w
 +
 	lea	(Horiz_Scroll_Buf+$380).w,a1
 	move.w	(Camera_X_pos).w,d0
@@ -641,6 +620,7 @@ SwScrl_OOZ:
 	move.w	d7,d0
 	moveq	#$47,d1
 	bsr.w	OOZ_BGScroll_Lines
+
 	moveq	#0,d2
 
 
@@ -697,6 +677,30 @@ OOZ_BGScroll_Lines:
 ; End of function OOZ_BGScroll_Lines
 
 ; ===========================================================================
+OOZ_ScreenShake:
+	tst.b	(Screen_Shaking_Flag).w
+	beq.s	++	; rts
+	subq.w	#1,(DEZ_Shake_Timer).w
+	bpl.s	+
+	clr.b	(Screen_Shaking_Flag).w
++
+
+	move.b	#SndID_BossExplosion,d0
+	jsr	(PlaySound).l
+	move.w	(Timer_frames).w,d0
+	andi.w	#$3F,d0
+	lea_	SwScrl_RippleData,a1
+	lea	(a1,d0.w),a1
+	moveq	#0,d0
+	move.b	(a1)+,d0
+	add.w	d0,(Vscroll_Factor_FG).w
+	add.w	d0,(Vscroll_Factor_FG).w
+	;add.w	d0,(Vscroll_Factor_BG).w ;removed until I can get the background to not distort
+	;add.w	d0,(Vscroll_Factor_BG).w ;removed until I can get the background to not distort	
+	add.w	d0,(Camera_Y_pos_copy).w
+	move.b	(a1)+,d2
+	add.w	d2,(Camera_X_pos_copy).w
++	rts
 ; loc_CD2C:
 SwScrl_MCZ:
 	
