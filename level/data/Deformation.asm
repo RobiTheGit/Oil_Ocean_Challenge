@@ -49,7 +49,7 @@ InitCam_Std:
 
 InitCam_OOZ:
 	lsr.w	#3,d0
-	addi.w	#$70,d0
+	addi.w	#$80,d0
 	move.w	d0,(Camera_BG_Y_pos).w
 	clr.l	(Camera_BG_X_pos).w
 	clr.l	(Camera_BG2_Y_pos).w
@@ -250,8 +250,9 @@ OOZ_ScreenShake:
 	lea	(a1,d0.w),a1
 	moveq	#0,d0
 	move.b	(a1)+,d0
-	add.w	d0,d0
 	add.w	d0,(Vscroll_Factor_BG).w
+	add.w	d0,(Vscroll_Factor_BG).w
+	add.w	d0,(Vscroll_Factor_FG).w
 	add.w	d0,(Vscroll_Factor_FG).w
 +	rts
 
