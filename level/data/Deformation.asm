@@ -582,9 +582,9 @@ SwScrl_OOZ:
 	moveq	#0,d0
 	move.b	(a1)+,d0
 	add.w	d0,(Vscroll_Factor_FG).w
-	;add.w	d0,(Vscroll_Factor_BG).w
 	add.w	d0,(Vscroll_Factor_FG).w
-	;add.w	d0,(Vscroll_Factor_BG).w	
+	;add.w	d0,(Vscroll_Factor_BG).w ;removed until I can get the background to not distort
+	;add.w	d0,(Vscroll_Factor_BG).w ;removed until I can get the background to not distort	
 	add.w	d0,(Camera_Y_pos_copy).w
 	move.b	(a1)+,d2
 	add.w	d2,(Camera_X_pos_copy).w
