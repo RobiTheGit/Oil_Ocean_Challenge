@@ -271,6 +271,7 @@ DeformBgLayer:
 	bne.s	+
 	move.w	(Camera_Y_pos_bias_P2).w,d3
 +
+
 	bsr.w	ScrollVerti
 	lea	(Verti_block_crossed_flag).w,a2
 	bsr.w	SetVertiScrollFlags
@@ -683,8 +684,8 @@ OOZ_ScreenShake:
 	subq.w	#1,(DEZ_Shake_Timer).w
 	bpl.s	+
 	clr.b	(Screen_Shaking_Flag).w
+	
 +
-
 	move.b	#SndID_BossExplosion,d0
 	jsr	(PlaySound).l
 	move.w	(Timer_frames).w,d0
@@ -693,13 +694,9 @@ OOZ_ScreenShake:
 	lea	(a1,d0.w),a1
 	moveq	#0,d0
 	move.b	(a1)+,d0
+	lsl.w	#2,d0
+;	add.w	d0,(Vscroll_Factor_BG).w
 	add.w	d0,(Vscroll_Factor_FG).w
-	add.w	d0,(Vscroll_Factor_FG).w
-	;add.w	d0,(Vscroll_Factor_BG).w ;removed until I can get the background to not distort
-	;add.w	d0,(Vscroll_Factor_BG).w ;removed until I can get the background to not distort	
-	add.w	d0,(Camera_Y_pos_copy).w
-	move.b	(a1)+,d2
-	add.w	d2,(Camera_X_pos_copy).w
 +	rts
 ; loc_CD2C:
 SwScrl_MCZ:
@@ -1069,6 +1066,7 @@ SwScrl_Minimal:
 	asl.l	#6,d5
 	bsr.w	SetHorizVertiScrollFlagsBG
 	move.w	(Camera_BG_Y_pos).w,(Vscroll_Factor_BG).w
+		jsr	OOZ_ScreenShake
 	lea	(Horiz_Scroll_Buf).w,a1
 	move.w	#bytesToLcnt($380),d1
 	move.w	(Camera_X_pos).w,d0
