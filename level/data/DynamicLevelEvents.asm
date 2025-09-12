@@ -1082,7 +1082,6 @@ LevEvents_OOZ2_Routine4:
 	move.w	(Camera_X_pos).w,(Camera_Min_X_pos).w
 	move.w	(Camera_Max_X_pos).w,(Tails_Max_X_pos).w
 	move.w	(Camera_X_pos).w,(Tails_Min_X_pos).w
-	move.b	#GameModeID_SegaScreen,(Game_Mode).w ; => SegaScreen
 +
 	rts
 ; ===========================================================================
