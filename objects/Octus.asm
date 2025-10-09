@@ -109,7 +109,7 @@ Obj4A_DelayBeforeMoveUp:
 +
 	addq.b	#2,routine_secondary(a0)
 	move.b	#4,anim(a0)
-	move.w	#-$200,y_vel(a0)
+	move.w	#-$240,y_vel(a0)
 	jmpto	(ObjectMove).l, JmpTo19_ObjectMove
 ; ===========================================================================
 ; loc_2CB20:
@@ -168,7 +168,7 @@ Obj4A_FireBullet:
 	move.b	status(a0),status(a1)
 	move.b	#2,anim(a1)
 	move.b	#$98,collision_flags(a1)
-	move.w	#-$200,x_vel(a1)
+	move.w	#-$240,x_vel(a1)
 	btst	#0,render_flags(a1)
 	beq.s	+	; rts
 	neg.w	x_vel(a1)

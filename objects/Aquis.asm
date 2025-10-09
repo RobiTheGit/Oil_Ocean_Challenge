@@ -39,7 +39,7 @@ Obj50_Init:
 	move.b	#$A,collision_flags(a0)
 	move.b	#4,priority(a0)
 	move.b	#$10,width_pixels(a0)
-	move.w	#-$100,x_vel(a0)
+	move.w	#-$180,x_vel(a0)
 	move.b	subtype(a0),d0
 	move.b	d0,d1
 	andi.w	#$F0,d1
@@ -169,7 +169,7 @@ Obj50_ChkIfShoot:
 	sub.w	d0,y_pos(a1)
 	sub.w	d1,x_pos(a1)
 	move.w	d2,x_vel(a1)
-	move.w	#$200,y_vel(a1)
+	move.w	#$280,y_vel(a1)
 
 return_2CEAC:
 	rts
@@ -217,7 +217,7 @@ Obj50_WaitForNextShot:
 	bmi.s	Obj50_GoAway	; branch, if object is out of atttacks
 	; otherwise, shoot and return to chasing the player
 	subq.b	#2,routine_secondary(a0)	; => Obj50_Chase
-	move.w	#-$100,y_vel(a0)
+	move.w	#-$180,y_vel(a0)
 	move.b	#$80,Obj50_timer(a0)	; reset timer
 	clr.b	Obj50_shooting_flag(a0)	; reenbale shooting
 	rts
@@ -225,7 +225,7 @@ Obj50_WaitForNextShot:
 ; loc_2CF1C:
 Obj50_GoAway:
 	move.b	#6,routine_secondary(a0)	; => BranchTo_JmpTo20_ObjectMove
-	move.w	#-$200,x_vel(a0)	; fly off to the left
+	move.w	#-$280,x_vel(a0)	; fly off to the left
 	clr.w	y_vel(a0)
 	rts
 ; ===========================================================================
