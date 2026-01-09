@@ -1,7 +1,3 @@
-
-
-
-
 ; ===========================================================================
 ; ----------------------------------------------------------------------------
 ; Object 26 - Monitor
@@ -31,7 +27,6 @@ Obj26_Init:
 	move.b	#$E,x_radius(a0)
 	move.l	#Obj26_MapUnc_12D36,mappings(a0)
 	move.w	#make_art_tile(ArtTile_ArtNem_Powerups,0,0),art_tile(a0)
-	bsr.w	Adjust2PArtPointer
 	move.b	#4,render_flags(a0)
 	move.b	#3,priority(a0)
 	move.b	#$F,width_pixels(a0)
@@ -44,18 +39,17 @@ Obj26_Init:
 	beq.s	+
 	move.b	#8,routine(a0)	; set monitor to 'broken' state
 	move.b	#$B,mapping_frame(a0)
+	move.w	#-$1C0,y_vel(a0)
+	jsr	Obj_MonitorFall
 	rts
 ; ---------------------------------------------------------------------------
 +
 	move.b	#$46,collision_flags(a0)
 	move.b	subtype(a0),anim(a0)	; subtype = icon to display
-	tst.w	(Two_player_mode).w	; is it two player mode?
-	beq.s	Obj26_Main		; if not, branch
-	move.b	#9,anim(a0)		; use '?' icon
 ;obj_26_sub_2:
 Obj26_Main:
-                bsr.s   Obj_MonitorFall
-         	move.w	#$19,d1			; Monitor's width
+        bsr.s   Obj_MonitorFall
+        move.w	#$19,d1			; Monitor's width
 		move.w	#$10,d2
 		move.w	d2,d3
 		addq.w	#1,d3
@@ -74,6 +68,8 @@ Obj26_Animate:
 	bsr.w	AnimateSprite
 
 BranchTo2_MarkObjGone
+        bsr.s   Obj_MonitorFall
+
 	bra.w	MarkObjGone
 
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
@@ -99,8 +95,7 @@ loc_1D6BE:
 		jmp	SolidObject_cont
 ; End of function SolidObject_Monitor_Sonic
 Obj_MonitorFall:
-		move.b	routine_secondary(a0),d0
-		beq.s	locret_1D694
+
 		btst	#1,render_flags(a0)	; Is monitor upside down?
 		bne.s	Obj_MonitorFallUpsideDown ; If so, branch
 		bsr.w	MoveSprite
@@ -182,20 +177,20 @@ Monitor_CharStandOn:
 ; ===========================================================================
 ;obj_26_sub_4:
 Obj26_Break:
-		move.b	status(a0),d0
-		andi.b	#standing_mask|pushing_mask,d0	; Is someone touching the monitor?
-		beq.s	Obj26_SpawnIcon		; If not, branch
-		move.b	d0,d1
-		andi.b	#p1_standing|p1_pushing,d1	; Is it the main character?
-		beq.s	.notmainchar			; If not, branch
-		andi.b	#$D7,(Player_1+status).w
-		ori.b	#2,(Player_1+status).w		; Prevent main character from walking in the air
+	move.b	status(a0),d0
+	andi.b	#standing_mask|pushing_mask,d0	; Is someone touching the monitor?
+	beq.s	Obj26_SpawnIcon		; If not, branch
+	move.b	d0,d1
+	andi.b	#p1_standing|p1_pushing,d1	; Is it the main character?
+	beq.s	.notmainchar			; If not, branch
+	andi.b	#$D7,(Player_1+status).w
+	ori.b	#2,(Player_1+status).w		; Prevent main character from walking in the air
 
-	.notmainchar:
-		andi.b	#p2_standing|p2_pushing,d0	; Is it the sidekick?
-		beq.s	Obj26_SpawnIcon		; If not, branch
-		andi.b	#$D7,(Player_2+status).w
-		ori.b	#2,(Player_2+status).w		; Prevent sidekick from walking in the air
+.notmainchar:
+	andi.b	#p2_standing|p2_pushing,d0	; Is it the sidekick?
+	beq.s	Obj26_SpawnIcon		; If not, branch
+	andi.b	#$D7,(Player_2+status).w
+	ori.b	#2,(Player_2+status).w		; Prevent sidekick from walking in the air
 ;loc_127EC:
 Obj26_SpawnIcon:
 	andi.b	#3,status(a0)
@@ -223,8 +218,11 @@ Obj26_SpawnSmoke:
 	moveq	#0,d0
 	move.b	respawn_index(a0),d0
 	bset	#0,2(a2,d0.w)	; mark monitor as destroyed
+	move.w	#-$1C0,y_vel(a0)
+	jsr	Obj_MonitorFall
 	move.b	#$A,anim(a0)
 	bra.w	DisplaySprite
+
 ; ===========================================================================
 ; ----------------------------------------------------------------------------
 ; Object 2E - Monitor contents (code for power-up behavior and rising image)
@@ -247,7 +245,6 @@ Obj2E_Index:	offsetTable
 Obj2E_Init:
 	addq.b	#2,routine(a0)
 	move.w	#make_art_tile(ArtTile_ArtNem_Powerups,0,1),art_tile(a0)
-	bsr.w	Adjust2PArtPointer
 	move.b	#$24,render_flags(a0)
 	move.b	#3,priority(a0)
 	move.b	#8,width_pixels(a0)
@@ -702,34 +699,36 @@ Ani_obj26_Static:
 	dc.b	$01	; duration
 	dc.b	$00	; frame number (which sprite table to use)
 	dc.b	$01	; frame number
+	dc.b	$03	; frame number
+	dc.b	$09	; frame number
 	dc.b	$FF	; terminator
 ; byte_12CE8:
 Ani_obj26_Sonic:
-	dc.b   1,  0,  2,  2,  1,  2,  2,$FF
+	dc.b   0,  0, 1, 3, 9,  2,  2, 2,  2,$FF
 ; byte_12CF0:
 Ani_obj26_Tails:
-	dc.b   1,  0,  3,  3,  1,  3,  3,$FF
+	dc.b   0,  0, 1, 3, 9,   3,  3,  3,  3,$FF
 ; byte_12CF8:
 Ani_obj26_Eggman:
-	dc.b   1,  0,  4,  4,  1,  4,  4,$FF
+	dc.b   0,  0, 1, 3, 9,   4,  4,  4,  4,$FF
 ; byte_12D00:
 Ani_obj26_Ring:
-	dc.b   1,  0,  5,  5,  1,  5,  5,$FF
+	dc.b   0,  0, 1, 3, 9,   5,  5,  5,  5,$FF
 ; byte_12D08:
 Ani_obj26_Shoes:
-	dc.b   1,  0,  6,  6,  1,  6,  6,$FF
+	dc.b   0,  0, 1, 3, 9,   6,  6,  6,  6,$FF
 ; byte_12D10:
 Ani_obj26_Shield:
-	dc.b   1,  0,  7,  7,  1,  7,  7,$FF
+	dc.b   0,  0, 1, 3, 9,   7,  7,  7,  7,$FF
 ; byte_12D18:
 Ani_obj26_Invincibility:
-	dc.b   1,  0,  8,  8,  1,  8,  8,$FF
+	dc.b   0,  0, 1, 3, 9,   8,  8,  8,  8,$FF
 ; byte_12D20:
 Ani_obj26_Teleport:
-	dc.b   1,  0,  9,  9,  1,  9,  9,$FF
+	dc.b   0,  0, 1, 3, 9,   9,  9,  9,  9,$FF
 ; byte_12D28:
 Ani_obj26_QuestionMark:
-	dc.b   1,  0, $A, $A,  1, $A, $A,$FF
+	dc.b   0,  0, 1, 3, 9,  $A, $A, $A, $A,$FF
 ; byte_12D30:
 Ani_obj26_Broken:
 	dc.b   2,  0,  1, $B,$FE,  1
