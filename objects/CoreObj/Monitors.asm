@@ -699,36 +699,36 @@ Ani_obj26_Static:
 	dc.b	$01	; duration
 	dc.b	$00	; frame number (which sprite table to use)
 	dc.b	$01	; frame number
-	dc.b	$03	; frame number
+	dc.b	$00	; frame number
 	dc.b	$09	; frame number
 	dc.b	$FF	; terminator
 ; byte_12CE8:
 Ani_obj26_Sonic:
-	dc.b   0,  0, 1, 3, 9,  2,  2, 2,  2,$FF
+	dc.b   0,  0, 1, 0, 0,  2,  2, 2,  2,$FF
 ; byte_12CF0:
 Ani_obj26_Tails:
-	dc.b   0,  0, 1, 3, 9,   3,  3,  3,  3,$FF
+	dc.b   0,  0, 1, 0, 0,   3,  3,  3,  3,$FF
 ; byte_12CF8:
 Ani_obj26_Eggman:
-	dc.b   0,  0, 1, 3, 9,   4,  4,  4,  4,$FF
+	dc.b   0,  0, 1, 0, 0,   4,  4,  4,  4,$FF
 ; byte_12D00:
 Ani_obj26_Ring:
-	dc.b   0,  0, 1, 3, 9,   5,  5,  5,  5,$FF
+	dc.b   0,  0, 1, 0, 0,   5,  5,  5,  5,$FF
 ; byte_12D08:
 Ani_obj26_Shoes:
-	dc.b   0,  0, 1, 3, 9,   6,  6,  6,  6,$FF
+	dc.b   0,  0, 1, 0, 0,   6,  6,  6,  6,$FF
 ; byte_12D10:
 Ani_obj26_Shield:
-	dc.b   0,  0, 1, 3, 9,   7,  7,  7,  7,$FF
+	dc.b   0,  0, 1, 0, 0,   7,  7,  7,  7,$FF
 ; byte_12D18:
 Ani_obj26_Invincibility:
-	dc.b   0,  0, 1, 3, 9,   8,  8,  8,  8,$FF
+	dc.b   0,  0, 1, 0, 0,   8,  8,  8,  8,$FF
 ; byte_12D20:
 Ani_obj26_Teleport:
-	dc.b   0,  0, 1, 3, 9,   9,  9,  9,  9,$FF
+	dc.b   0,  0, 1, 0, 0,   9,  9,  9,  9,$FF
 ; byte_12D28:
 Ani_obj26_QuestionMark:
-	dc.b   0,  0, 1, 3, 9,  $A, $A, $A, $A,$FF
+	dc.b   0,  0, 1, 0, 0,  $A, $A, $A, $A,$FF
 ; byte_12D30:
 Ani_obj26_Broken:
 	dc.b   2,  0,  1, $B,$FE,  1

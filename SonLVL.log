@@ -1,0 +1,28 @@
+Mono runtime detected.
+Operating system: Unix 6.12.57.13
+Opening INI file "/home/stourona/ROM_HACKS/OOZ_ERZed/OilOcean_ERaZored/SonPLN.ini"...
+Game type is S2.
+Loading 2P Game Results...
+Loading plane mappings from file "mappings/misc/2P Game Results.bin", using compression Enigma...
+Loading dummy tile data.
+Loading 8x8 tiles from file "art/nemesis/Standard font.bin", using compression Nemesis...
+Loading palette file "art/palettes/Menu.bin"...
+Source: 0 Destination: 0 Length: 64
+Load completed.
+System.IndexOutOfRangeException: Index was outside the bounds of the array.
+  at SonicRetro.SonLVL.SonPLN.MainForm.pasteOnceToolStripMenuItem_Click (System.Object sender, System.EventArgs e) [0x0009c] in <11ac92a7e1e24ad68baadbab1e918999>:0 
+  at System.Windows.Forms.ToolStripItem.OnClick (System.EventArgs e) [0x00019] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.ToolStripMenuItem.OnClick (System.EventArgs e) [0x00090] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.ToolStripMenuItem.HandleClick (System.Int32 mouse_clicks, System.EventArgs e) [0x00000] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.ToolStripItem.FireEvent (System.EventArgs e, System.Windows.Forms.ToolStripItemEventType met) [0x00054] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at (wrapper remoting-invoke-with-check) System.Windows.Forms.ToolStripItem.FireEvent(System.EventArgs,System.Windows.Forms.ToolStripItemEventType)
+  at System.Windows.Forms.ToolStrip.OnMouseUp (System.Windows.Forms.MouseEventArgs mea) [0x00048] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.ToolStripDropDown.OnMouseUp (System.Windows.Forms.MouseEventArgs mea) [0x00000] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.Control.WmLButtonUp (System.Windows.Forms.Message& m) [0x00078] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.Control.WndProc (System.Windows.Forms.Message& m) [0x001b4] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.ScrollableControl.WndProc (System.Windows.Forms.Message& m) [0x00000] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.ToolStrip.WndProc (System.Windows.Forms.Message& m) [0x00000] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.ToolStripDropDown.WndProc (System.Windows.Forms.Message& m) [0x00017] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.Control+ControlWindowTarget.OnMessage (System.Windows.Forms.Message& m) [0x00000] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.Control+ControlNativeWindow.WndProc (System.Windows.Forms.Message& m) [0x0000b] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
+  at System.Windows.Forms.NativeWindow.WndProc (System.IntPtr hWnd, System.Windows.Forms.Msg msg, System.IntPtr wParam, System.IntPtr lParam) [0x00085] in <25c2bdf9d79a43a599eb46bd15cd77fb>:0 
