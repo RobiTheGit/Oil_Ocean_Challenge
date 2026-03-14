@@ -1,0 +1,65 @@
+Mono runtime detected.
+Operating system: Unix 6.12.74.13
+Opening INI file "/home/stourona/ROM_HACKS/OOZ_ERZed/OilOcean_ERaZored/SonPLN.ini"...
+Game type is S2.
+Loading Main...
+Loading plane mappings from file "mappings/misc/SEGA mappings.bin", using compression Enigma...
+Loading dummy tile data.
+Loading palette file "art/palettes/Sega screen.bin"...
+Source: 16 Destination: 0 Length: 64
+Loading 8x8 tiles from file "art/nemesis/SEGA.bin", using compression Nemesis...
+Load completed.
+Loading Pal2...
+Loading dummy tile data.
+Loading 8x8 tiles from file "art/nemesis/SEGA.bin", using compression Nemesis...
+Loading palette file "art/palettes/Sega screen 2.bin"...
+Source: 16 Destination: 0 Length: 64
+Loading plane mappings from file "mappings/misc/SEGA mappings.bin", using compression Enigma...
+System.AggregateException: One or more errors occurred. (Palette file could not be loaded! Have you set up your disassembly properly?) ---> System.IO.FileNotFoundException: Palette file could not be loaded! Have you set up your disassembly properly?
+  at SonicRetro.SonLVL.SonPLN.MainForm.LoadLevelPalette () [0x00177] in <11ac92a7e1e24ad68baadbab1e918999>:0 
+  at System.Threading.Tasks.Task.InnerInvoke () [0x0000f] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Task.Execute () [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 
+   --- End of inner exception stack trace ---
+  at System.Threading.Tasks.Task.WaitAll (System.Threading.Tasks.Task[] tasks, System.Int32 millisecondsTimeout, System.Threading.CancellationToken cancellationToken) [0x001c8] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Task.WaitAll (System.Threading.Tasks.Task[] tasks, System.Int32 millisecondsTimeout) [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Task.WaitAll (System.Threading.Tasks.Task[] tasks) [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Parallel.Invoke (System.Threading.Tasks.ParallelOptions parallelOptions, System.Action[] actions) [0x0029c] in <d636f104d58046fd9b195699bcb1a744>:0 
+--- End of stack trace from previous location where exception was thrown ---
+
+  at System.Threading.Tasks.Parallel.ThrowSingleCancellationExceptionOrOtherException (System.Collections.ICollection exceptions, System.Threading.CancellationToken cancelToken, System.Exception otherException) [0x0000b] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Parallel.Invoke (System.Threading.Tasks.ParallelOptions parallelOptions, System.Action[] actions) [0x002b9] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Parallel.Invoke (System.Action[] actions) [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at SonicRetro.SonLVL.SonPLN.MainForm.backgroundLevelLoader_DoWork (System.Object sender, System.ComponentModel.DoWorkEventArgs e) [0x00029] in <11ac92a7e1e24ad68baadbab1e918999>:0 
+---> (Inner Exception #0) System.IO.FileNotFoundException: Palette file could not be loaded! Have you set up your disassembly properly?
+File name: 'art/palettes/Sega screen 2.bin'
+  at SonicRetro.SonLVL.SonPLN.MainForm.LoadLevelPalette () [0x00177] in <11ac92a7e1e24ad68baadbab1e918999>:0 
+  at System.Threading.Tasks.Task.InnerInvoke () [0x0000f] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Task.Execute () [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 <---
+
+Loading Pal3...
+Loading palette file "art/palettes/Sega screen 3.bin"...
+Source: 16 Destination: 0 Length: 64
+Loading dummy tile data.
+Loading 8x8 tiles from file "art/nemesis/SEGA.bin", using compression Nemesis...
+Loading plane mappings from file "mappings/misc/SEGA mappings.bin", using compression Enigma...
+System.AggregateException: One or more errors occurred. (Palette file could not be loaded! Have you set up your disassembly properly?) ---> System.IO.FileNotFoundException: Palette file could not be loaded! Have you set up your disassembly properly?
+  at SonicRetro.SonLVL.SonPLN.MainForm.LoadLevelPalette () [0x00177] in <11ac92a7e1e24ad68baadbab1e918999>:0 
+  at System.Threading.Tasks.Task.InnerInvoke () [0x0000f] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Task.Execute () [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 
+   --- End of inner exception stack trace ---
+  at System.Threading.Tasks.Task.WaitAll (System.Threading.Tasks.Task[] tasks, System.Int32 millisecondsTimeout, System.Threading.CancellationToken cancellationToken) [0x001c8] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Task.WaitAll (System.Threading.Tasks.Task[] tasks, System.Int32 millisecondsTimeout) [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Task.WaitAll (System.Threading.Tasks.Task[] tasks) [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Parallel.Invoke (System.Threading.Tasks.ParallelOptions parallelOptions, System.Action[] actions) [0x0029c] in <d636f104d58046fd9b195699bcb1a744>:0 
+--- End of stack trace from previous location where exception was thrown ---
+
+  at System.Threading.Tasks.Parallel.ThrowSingleCancellationExceptionOrOtherException (System.Collections.ICollection exceptions, System.Threading.CancellationToken cancelToken, System.Exception otherException) [0x0000b] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Parallel.Invoke (System.Threading.Tasks.ParallelOptions parallelOptions, System.Action[] actions) [0x002b9] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Parallel.Invoke (System.Action[] actions) [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at SonicRetro.SonLVL.SonPLN.MainForm.backgroundLevelLoader_DoWork (System.Object sender, System.ComponentModel.DoWorkEventArgs e) [0x00029] in <11ac92a7e1e24ad68baadbab1e918999>:0 
+---> (Inner Exception #0) System.IO.FileNotFoundException: Palette file could not be loaded! Have you set up your disassembly properly?
+File name: 'art/palettes/Sega screen 3.bin'
+  at SonicRetro.SonLVL.SonPLN.MainForm.LoadLevelPalette () [0x00177] in <11ac92a7e1e24ad68baadbab1e918999>:0 
+  at System.Threading.Tasks.Task.InnerInvoke () [0x0000f] in <d636f104d58046fd9b195699bcb1a744>:0 
+  at System.Threading.Tasks.Task.Execute () [0x00000] in <d636f104d58046fd9b195699bcb1a744>:0 <---
+

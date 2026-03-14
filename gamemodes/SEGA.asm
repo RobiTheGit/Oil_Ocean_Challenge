@@ -1,7 +1,3 @@
-
-
-
-
 ; loc_37B8:
 SegaScreen:
 	move.b	#MusID_FadeOut,d0
