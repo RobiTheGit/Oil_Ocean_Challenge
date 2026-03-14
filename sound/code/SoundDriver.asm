@@ -1459,7 +1459,7 @@ zPlaySegaSound:
 	ld	(zYM2612_D0),a		; Send to DAC
 	inc	hl			; Advance pointer
 	nop
-	ld	b,0Ch			; Sega PCM pitch
+	ld	b,0Dh			; Sega PCM pitch
 	djnz	$			; Delay loop
 
 	nop
