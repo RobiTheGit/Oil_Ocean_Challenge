@@ -1186,33 +1186,21 @@ Obj34_MapUnc_147BA:	offsetTable
 	offsetTableEntry.w TC_3
 	offsetTableEntry.w TC_STH
 	offsetTableEntry.w TC_RedStripes
-TC_OOZ:	dc.w 8	; OIL OCEAN
-	dc.w $0005, $8588, $82C4, $FFF8	; O
-	dc.w $0001, $85DE, $82EF, $0008	; I
-	dc.w $0005, $85E0, $82F0, $0010	; L
-					; space
-	dc.w $0005, $8588, $82C4, $0030	; O
-	dc.w $0005, $85E4, $82F2, $0040	; C
-	dc.w $0005, $8580, $82C0, $0050	; E
-	dc.w $0005, $85E8, $82F4, $0060	; A
-	dc.w $0005, $8584, $82C2, $0070	; N
-TC_EHZ:	dc.w $B
-TC_MTZ:	dc.w $A
-TC_HTZ:	dc.w 7
-TC_HPZ:	dc.w $C
-TC_MCZ:	dc.w $A
-TC_CNZ:	dc.w $B
-TC_CPZ:	dc.w $D
-TC_ARZ:	dc.w $B
-TC_SCZ:	dc.w 8
-TC_WFZ:	dc.w $C
-TC_DEZ:	dc.w 8
-TC_ZONE:	dc.w 5
-	dc.w $0005, $85EC, $82F6, $FFF0	; P
-	dc.w $0005, $85E0, $82F0, $0000	; L
-	dc.w $0005, $85E8, $82F4, $0010	; A
-	dc.w $0005, $85E4, $82F2, $0020	; C
-	dc.w $0005, $8580, $82C0, $0030	; E
+TC_OOZ:	dc.w 8
+	dc.w 5,	$8588, $82C4, $FFFB
+	dc.w 1,	$85DE, $82EF, $B
+	dc.w 5,	$85E0, $82F0, $13
+	dc.w 5,	$8588, $82C4, $33
+	dc.w 5,	$85E4, $82F2, $43
+	dc.w 5,	$8580, $82C0, $53
+	dc.w 5,	$85E8, $82F4, $60
+	dc.w 5,	$8584, $82C2, $70
+TC_ZONE:	dc.w 4
+	dc.w 5,	$858C, $82C6, 1
+	dc.w 5,	$8588, $82C4, $10
+	dc.w 5,	$8584, $82C2, $20
+	dc.w 5,	$8580, $82C0, $30
+
 TC_1:	dc.w 1
 	dc.w 0,	$0000, $0000, 0
 TC_2:	dc.w 1
@@ -1233,6 +1221,19 @@ TC_RedStripes:	dc.w 7
 	dc.w $1003, $85D4, $82EA, 0
 	dc.w $3003, $85D4, $82EA, 0
 	dc.w $5003, $85D4, $82EA, 0
+
+TC_EHZ:	dc.w 0
+TC_MTZ:	dc.w 0
+TC_HTZ:	dc.w 0
+TC_HPZ:	dc.w 0
+TC_MCZ:	dc.w 0
+TC_CNZ:	dc.w 0
+TC_CPZ:	dc.w 0
+TC_ARZ:	dc.w 0
+TC_SCZ:	dc.w 0
+TC_WFZ:	dc.w 0
+TC_DEZ:	dc.w 0
+	even
 ; -------------------------------------------------------------------------------
 ; sprite mappings
 ; -------------------------------------------------------------------------------

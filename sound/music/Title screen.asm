@@ -1,540 +1,200 @@
-; =============================================================================================
-; Project Name:		ENDING
-; Created:		4th February 2010
-; ---------------------------------------------------------------------------------------------
-; ASM'd using S1SMPS2ASM version 1.1 by Marc Gordon (AKA Cinossu)
-; =============================================================================================
-ENDING_Header:
-	smpsHeaderStartSong 1
-;	Voice Pointer	location
-	smpsHeaderVoice	ENDING_Voices
-;	Channel Setup	FM	PSG
-	smpsHeaderChan	$06,	$02
-;	Tempo Setup	divider	modifier
-	smpsHeaderTempo	$02,	$26
+Title_screen_Header:
+	smpsHeaderStartSong 2
+	smpsHeaderVoice     Title_screen_Voices
+	smpsHeaderChan      $06, $03
+	smpsHeaderTempo     $01, $CD
 
-;	DAC Pointer	location
-	smpsHeaderDAC	ENDING_DAC
-;	FM1 Pointer	location	pitch		volume
-	smpsHeaderFM	ENDING_FM1,	smpsPitch01hi,	$0C
-;	FM2 Pointer	location	pitch		volume
-	smpsHeaderFM	ENDING_FM2,	smpsPitch00,	$12
-;	FM3 Pointer	location	pitch		volume
-	smpsHeaderFM	ENDING_FM3,	smpsPitch00,	$12
-;	FM4 Pointer	location	pitch		volume
-	smpsHeaderFM	ENDING_FM4,	smpsPitch00,	$12
-;	FM5 Pointer	location	pitch		volume
-	smpsHeaderFM	ENDING_FM5,	smpsPitch00,	$11
-;	PSG1 Pointer	location	pitch		volume	instrument
-	smpsHeaderPSG	ENDING_PSG1,	smpsPitch03lo,	$00,	$02, $00
-;	PSG2 Pointer	location	pitch		volume	instrument
-	smpsHeaderPSG	ENDING_PSG2,	smpsPitch00+$0B,	$02,	$00, $00
+	smpsHeaderDAC       Title_screen_DAC
+	smpsHeaderFM        Title_screen_FM1,	$F4, $0C
+	smpsHeaderFM        Title_screen_FM2,	$F4, $0C
+	smpsHeaderFM        Title_screen_FM3,	$F4, $0B
+	smpsHeaderFM        Title_screen_FM4,	$F4, $0B
+	smpsHeaderFM        Title_screen_FM5,	$F4, $0E
+	smpsHeaderPSG       Title_screen_PSG1,	$00, $00, $00, fTone_03
+	smpsHeaderPSG       Title_screen_PSG2,	$00, $02, $00, fTone_03
+	smpsHeaderPSG       Title_screen_PSG3,	$00, $03, $00, fTone_04
 
-;DAC Macros - edit as nessacary
-ENDKick = dKick
-ENDSnare = dSnare3
-ENDCymbal = dCrash
+; FM5 Data
+Title_screen_FM5:
+	smpsAlterNote       $03
 
 ; FM1 Data
-ENDING_FM1:
-;	Panning	 	direction	amsfms
-	smpsPan		panCenter,	$00
-;	Set FM Voice	#
-	smpsSetvoice	$01
-	dc.b		nC2,	$38,	nG1,	$03,	nRst,	$01,	nBb1,	$04
-	dc.b		nC2,	$38,	nG1,	$03,	nRst,	$01,	nBb1,	$04
-	dc.b		nC2,	$03,	nRst,	$01,	nC2,	$04,	nC3,	$03
-	dc.b		nRst,	$01,	nC2,	$04,	nRst,	nC3,	$03,	nRst
-	dc.b		$01,	nC2,	$03,	nRst,	$01,	nC2,	$03,	nRst
-	dc.b		$01,	nC2,	$03,	nRst,	$01,	nC2,	$04,	nC3
-	dc.b		$03,	nRst,	$01,	nC2,	$04,	nRst,	nC3,	$03
-	dc.b		nRst,	$01,	nC2,	$03,	nRst,	$01,	nC2,	$03
-	dc.b		nRst,	$01,	nC2,	$03,	nRst,	$01,	nC2,	$04
-	dc.b		nC3,	$03,	nRst,	$01,	nC2,	$04,	nRst,	nC3
-	dc.b		$03,	nRst,	$01,	nC2,	$03,	nRst,	$01,	nC2
-	dc.b		$03,	nRst,	$01,	nC2,	$03,	nRst,	$01,	nC2
-	dc.b		$04,	nC3,	$03,	nRst,	$01,	nC2,	$04,	nRst
-	dc.b		nG2,	$03,	nRst,	$01,	nC2,	$03,	nRst,	$01
-	dc.b		nC2,	$03,	nRst,	$01,	nC2,	$03,	nRst,	$01
-	dc.b		nC2,	$04,	nC3,	$03,	nRst,	$01,	nC2,	$04
-	dc.b		nRst,	nC3,	$03,	nRst,	$01,	nC2,	$03,	nRst
-	dc.b		$01,	nC2,	$03,	nRst,	$01,	nC2,	$03,	nRst
-	dc.b		$01,	nC2,	$04,	nC3,	$03,	nRst,	$01,	nC2
-	dc.b		$04,	nRst,	nC3,	$03,	nRst,	$01,	nC2,	$03
-	dc.b		nRst,	$01,	nC2,	$03,	nRst,	$01,	nC2,	$03
-	dc.b		nRst,	$01,	nC2,	$04,	nC3,	$03,	nRst,	$01
-	dc.b		nC2,	$04,	nRst,	nC3,	$03,	nRst,	$01,	nC2
-	dc.b		$03,	nRst,	$01,	nC2,	$03,	nRst,	$01,	nC2
-	dc.b		$03,	nRst,	$01,	nC2,	$04,	nC3,	$03,	nRst
-	dc.b		$01,	nC2,	$04,	nRst,	nG2,	$03,	nRst,	$01
-	dc.b		nC2,	$03,	nRst,	$01,	nC2,	$03,	nRst,	$01
-	dc.b		nAb1,	$03,	nRst,	$01,	nAb1,	$04,	nAb2,	$03
-	dc.b		nRst,	$01,	nAb1,	$04,	nRst,	nAb2,	$03,	nRst
-	dc.b		$01,	nAb1,	$03,	nRst,	$01,	nAb1,	$03,	nRst
-	dc.b		$01,	nAb1,	$03,	nRst,	$01,	nAb1,	$04,	nAb2
-	dc.b		$03,	nRst,	$01,	nAb1,	$04,	nRst,	nAb1,	$03
-	dc.b		nRst,	$01,	nAb1,	$03,	nRst,	$01,	nAb1,	$03
-	dc.b		nRst,	$01,	nAb1,	$03,	nRst,	$01,	nAb1,	$04
-	dc.b		nAb2,	$03,	nRst,	$01,	nAb1,	$04,	nRst,	nAb2
-	dc.b		$03,	nRst,	$01,	nAb1,	$03,	nRst,	$01,	nAb1
-	dc.b		$03,	nRst,	$01,	nAb1,	$03,	nRst,	$01,	nAb1
-	dc.b		$04,	nAb2,	$03,	nRst,	$01,	nAb1,	$04,	nRst
-	dc.b		nEb2,	$03,	nRst,	$01,	nAb1,	$03,	nRst,	$01
-	dc.b		nAb1,	$03,	nRst,	$01,	nAb1,	$03,	nRst,	$01
-	dc.b		nAb1,	$04,	nAb2,	$03,	nRst,	$01,	nAb1,	$04
-	dc.b		nRst,	nAb2,	$03,	nRst,	$01,	nAb1,	$03,	nRst
-	dc.b		$01,	nAb1,	$03,	nRst,	$01,	nAb1,	$03,	nRst
-	dc.b		$01,	nAb1,	$04,	nAb2,	$03,	nRst,	$01,	nAb1
-	dc.b		$04,	nRst,	nAb1,	$03,	nRst,	$01,	nAb1,	$03
-	dc.b		nRst,	$01,	nAb1,	$03,	nRst,	$01,	nAb1,	$03
-	dc.b		nRst,	$01,	nAb1,	$04,	nAb2,	$03,	nRst,	$01
-	dc.b		nAb1,	$04,	nRst,	nAb2,	$03,	nRst,	$01,	nAb1
-	dc.b		$03,	nRst,	$01,	nAb1,	$03,	nRst,	$01,	nAb1
-	dc.b		$03,	nRst,	$01,	nAb1,	$04,	nAb2,	$03,	nRst
-	dc.b		$01,	nAb1,	$04,	nRst,	nEb2,	$03,	nRst,	$01
-	dc.b		nAb1,	$03,	nRst,	$01,	nAb1,	$03,	nRst,	$01
-	dc.b		nC2,	$7F,	smpsNoAttack,	$01,	nRst,	$40
+Title_screen_FM1:
+	smpsSetvoice        $00
+	dc.b	nRst, $3C, nCs6, $15, nRst, $03, nCs6, $06, nRst, nD6, $0F, nRst
+	dc.b	$03, nB5, $18, nRst, $06, nCs6, nRst, nCs6, nRst, nCs6, nRst, nA5
+	dc.b	nRst, nG5, $0F, nRst, $03, nB5, $0C, nRst, $12, nA5, $06, nRst
+	dc.b	nCs6, nRst, nA6, nRst, nE6, $0C, nRst, $06, nAb6, $12, nA6, $06
+	dc.b	nRst, $72
 	smpsStop
 
 ; FM2 Data
-ENDING_FM2:
-	dc.b		nRst,	$78
-;	Panning	 	direction	amsfms
-	smpsPan		panCentre,	$00
-;	Set FM Voice	#
-	smpsSetvoice	$00
-	dc.b		nBb3,	$03,	nRst,	$01,	nC4,	$03,	nRst,	$01
-	dc.b		nG4,	$2F,	nRst,	$09,	nC4,	$08,	nD4,	$20
-	dc.b		nEb4,	$10,	nD4,	nBb3,	$18,	nG3,	$48,	nRst
-	dc.b		$20,	nBb3,	$02,	nC4,	$3D,	nRst,	$01,	nBb3
-	dc.b		$02,	nC4,	$16,	nG4,	$18,	nC5,	$10,	nD5
-	dc.b		$02,	nRst,	$01,	nEb5,	nC5,	$3B,	nRst,	$41
-	dc.b		nBb4,	$02,	nC5,	$6E,	nRst,	$50
+Title_screen_FM2:
+	smpsSetvoice        $03
+	smpsNop             $01
+	dc.b	nRst, $30, nA3, $06, nRst, nA3, nRst, nE3, nRst, nE3, nRst, nG3
+	dc.b	$12, nB3, nD4, $0C, nA3, $06, nRst, nA3, nRst, nE3, nRst, nE3
+	dc.b	nRst, nD4, $12, nCs4, nB3, $0C, nRst, nA3, nRst, nA3, nRst, $06
+	dc.b	nAb3, $12, nA3, $06, nRst
+	smpsSetvoice        $01
+	smpsAlterVol        $02
+	dc.b	nA2, $6C
+	smpsNop             $01
 	smpsStop
 
 ; FM3 Data
-ENDING_FM3:
-	dc.b		nRst,	$07
-;	Panning	 	direction	amsfms
-	smpsPan		panCentre,	$00
-;	Set FM Voice	#
-	smpsSetvoice	$02
-	dc.b		nC5,	$01,	nEb5,	$0C,	nBb4,	nEb5,	nD5,	nBb4
-	dc.b		$0E,	nRst,	$01,	nC5,	nEb5,	$0C,	nBb4,	nEb5
-	dc.b		nF5,	nD5,	$0E,	nRst,	$01,	nC5,	nC5,	$0C
-	dc.b		nBb4,	nEb5,	nD5,	nD5,	$0E,	nRst,	$01,	nC5
-	dc.b		nC5,	$0C,	nBb4,	nEb5,	nD5,	nD5,	$0E,	nRst
-	dc.b		$01,	nC5,	nC5,	$0C,	nBb4,	nEb5,	nD5,	nD5
-	dc.b		$0E,	nRst,	$01,	nC5,	nC5,	$0C,	nBb4,	nEb5
-	dc.b		nF5,	nD5,	$0E,	nRst,	$01,	nC5,	nC5,	$0C
-	dc.b		nBb4,	nEb5,	nD5,	nD5,	$0E,	nRst,	$01,	nC5
-	dc.b		nC5,	$0C,	nBb4,	nEb5,	nD5,	nD5,	$0E,	nRst
-	dc.b		$01,	nC5,	nC5,	$0C,	nBb4,	nEb5,	nD5,	nD5
-	dc.b		$0E,	nRst,	$01,	nC5,	nC5,	$0C,	nD5,	nEb5
-	dc.b		nF5,	nBb4,	$08,	nC3,	$40,	nRst,	$7F,	$01
+Title_screen_FM3:
+	smpsSetvoice        $02
+	dc.b	nRst, $30, nE6, $06, nRst, nE6, nRst, nCs6, nRst, nCs6, nRst, nD6
+	dc.b	$0F, nRst, $03, nD6, $18, nRst, $06, nE6, nRst, nE6, nRst, nCs6
+	dc.b	nRst, nCs6, nRst, nG6, $0F, nRst, $03, nG6, $18, nRst, $06, nE6
+	dc.b	$0C, nRst, nE6, nRst, nRst, $06, nEb6, $12, nE6, $0C
+	smpsAlterVol        $FC
+	smpsSetvoice        $01
+	smpsAlterNote       $03
+	dc.b	nA2, $6C
 	smpsStop
 
 ; FM4 Data
-ENDING_FM4:
-	dc.b		nRst,	$08
-;	Panning	 	direction	amsfms
-	smpsPan		panCentre,	$00
-;	Set FM Voice	#
-	smpsSetvoice	$02
-	dc.b		nC5,	$0C,	nD5,	nC5,	nF5,	nD5,	$0E,	nRst
-	dc.b		$02,	nC5,	$0C,	nD5,	nC5,	nD5,	nBb4,	$0E
-	dc.b		nRst,	$02,	nEb5,	$0C,	nD5,	nC5,	nF5,	nBb4
-	dc.b		$0E,	nRst,	$02,	nEb5,	$0C,	nD5,	nC5,	nF5
-	dc.b		nBb4,	$0E,	nRst,	$02,	nEb5,	$0C,	nD5,	nC5
-	dc.b		nF5,	nBb4,	$0E,	nRst,	$02,	nEb5,	$0C,	nD5
-	dc.b		nC5,	nD5,	nBb4,	$0E,	nRst,	$02,	nEb5,	$0C
-	dc.b		nD5,	nC5,	nF5,	nBb4,	$0E,	nRst,	$02,	nEb5
-	dc.b		$0C,	nD5,	nC5,	nF5,	nBb4,	$0E,	nRst,	$02
-	dc.b		nEb5,	$0C,	nD5,	nC5,	nF5,	nBb4,	$0E,	nRst
-	dc.b		$02,	nEb5,	$0C,	nBb4,	nC5,	nD5,	nD5,	$08
-	dc.b		nG2,	$40,	nRst,	$7F,	$01
+Title_screen_FM4:
+	smpsSetvoice        $02
+	dc.b	nRst, $30, nCs6, $06, nRst, nCs6, nRst, nA5, nRst, nA5, nRst, nB5
+	dc.b	$0F, nRst, $03, nB5, $18, nRst, $06, nCs6, nRst, nCs6, nRst, nA5
+	dc.b	nRst, nA5, nRst, nD6, $0F, nRst, $03, nD6, $18, nRst, $06, nCs6
+	dc.b	$0C, nRst, nCs6, nRst, nRst, $06, nC6, $12, nCs6, $0C
+	smpsAlterVol        $FD
+	smpsSetvoice        $01
+	smpsModSet          $00, $01, $06, $04
+	dc.b	nA2, $6C
 	smpsStop
 
-; FM5 Data
-ENDING_FM5:
-;	Panning	 	direction	amsfms
-	smpsPan		panCentre,	$00
-;	Set FM Voice	#
-	smpsSetvoice	$03
-	dc.b		nC2,	$38,	nBb1,	$08,	nC2,	$38,	nBb2,	$08
-	dc.b		nC2,	$07,	nRst,	$01,	nC2,	$03,	nRst,	$01
-	dc.b		nC2,	$04,	nC3,	$08,	nC2,	nC2,	$04,	$03
-	dc.b		nRst,	$01,	nC2,	$08,	nC3,	nC2,	$07,	nRst
-	dc.b		$01,	nC2,	$07,	nRst,	$01,	nC2,	$03,	nRst
-	dc.b		$01,	nC2,	$04,	nC3,	$08,	nC2,	nC2,	$04
-	dc.b		$03,	nRst,	$01,	nC3,	$08,	nC2,	$04,	nC3
-	dc.b		nC2,	$07,	nRst,	$01,	nC2,	$07,	nRst,	$01
-	dc.b		nC2,	$03,	nRst,	$01,	nC2,	$04,	nC3,	$08
-	dc.b		nC2,	nC2,	$04,	$03,	nRst,	$01,	nC2,	$08
-	dc.b		nC3,	nC2,	$07,	nRst,	$01,	nC2,	$07,	nRst
-	dc.b		$01,	nC2,	$03,	nRst,	$01,	nC2,	$04,	nC3
-	dc.b		$08,	nC2,	nC2,	$04,	$03,	nRst,	$01,	nC3
-	dc.b		$08,	nC2,	$04,	nC3,	nC2,	$07,	nRst,	$01
-	dc.b		nAb1,	$07,	nRst,	$01,	nAb1,	$03,	nRst,	$01
-	dc.b		nAb1,	$04,	nAb2,	$08,	nAb1,	nAb1,	$04,	$03
-	dc.b		nRst,	$01,	nAb1,	$08,	nAb2,	nAb1,	$07,	nRst
-	dc.b		$01,	nAb1,	$07,	nRst,	$01,	nAb1,	$03,	nRst
-	dc.b		$01,	nAb1,	$04,	nAb2,	$08,	nAb1,	nAb1,	$04
-	dc.b		$03,	nRst,	$01,	nAb2,	$08,	nAb1,	$04,	nAb2
-	dc.b		nAb1,	$07,	nRst,	$01,	nAb1,	$07,	nRst,	$01
-	dc.b		nAb1,	$03,	nRst,	$01,	nAb1,	$04,	nAb2,	$08
-	dc.b		nAb1,	nAb1,	$04,	$03,	nRst,	$01,	nAb1,	$08
-	dc.b		nAb2,	nAb1,	$07,	nRst,	$01,	nAb1,	$07,	nRst
-	dc.b		$01,	nAb1,	$03,	nRst,	$01,	nAb1,	$04,	nAb2
-	dc.b		$08,	nAb1,	nAb1,	$04,	$03,	nRst,	$01,	nAb2
-	dc.b		$08,	nAb1,	$04,	nBb2,	nC3,	$07,	nRst,	$01
-	dc.b		nC2,	$7F,	smpsNoAttack,	$01,	nRst,	$40
-	smpsStop
+; PSG3 Data
+Title_screen_PSG3:
+	smpsPSGform         $E7
+	dc.b	nRst, $30
 
-; PSG1 Data
-ENDING_PSG1:
-	dc.b		nRst,	$78
-;	Set PSG Voice	#
-	smpsPSGvoice	$00
-	dc.b		nBb3,	$03,	nRst,	$01,	nC4,	$03,	nRst,	$01
-	dc.b		nG4,	$2F,	nRst,	$09,	nC4,	$08,	nD4,	$20
-	dc.b		nEb4,	$10,	nD4,	nBb3,	$18,	nG3,	$48,	nRst
-	dc.b		$20,	nBb3,	$02,	nC4,	$3D,	nRst,	$01,	nBb3
-	dc.b		$02,	nC4,	$16,	nG4,	$18,	nC5,	$10,	nD5
-	dc.b		$02,	nRst,	$01,	nEb5,	nC5,	$3B,	nRst,	$41
-	dc.b		nBb4,	$02,	nC5,	$6E,	nRst,	$50
-	smpsStop
-
-; PSG2 Data
-ENDING_PSG2:
-;	Set PSG WvForm	#
-	smpsPSGform	$E7
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$07
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	$03,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$07
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	$03,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	nAb6,	nRst,	nAb6,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$07
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	$03,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$07
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	$03,	nRst,	$04,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$01
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$05
-;	Set PSG Voice	#
-	smpsPSGvoice	$02
-	dc.b		nAb6,	$01,	nRst,	$03,	nAb6,	$01,	nRst,	$03
-;	Set PSG Voice	#
-	smpsPSGvoice	$01
-	dc.b		nAb6,	nRst,	$7F,	$46
+Title_screen_Loop02:
+	smpsNoteFill        $03
+	dc.b	nA5, $0C
+	smpsNoteFill        $0C
+	dc.b	$0C
+	smpsNoteFill        $03
+	dc.b	$0C
+	smpsNoteFill        $0C
+	dc.b	$0C
+	smpsLoop            $00, $05, Title_screen_Loop02
+	smpsNoteFill        $03
+	dc.b	$06
+	smpsNoteFill        $0E
+	dc.b	$12
+	smpsNoteFill        $03
+	dc.b	$0C
+	smpsNoteFill        $0F
+	dc.b	$0C
 	smpsStop
 
 ; DAC Data
-ENDING_DAC:
-;	Panning	 	direction	amsfms
-	smpsPan		panCenter,	$00
-	dc.b		ENDKick,	$04,	$04,	ENDCymbal,	$08,	ENDKick,	$10,	$10
-	dc.b		$04,	$04,	ENDSnare,	$08,	ENDCymbal,	ENDSnare,	ENDKick,	ENDSnare
-	dc.b		$02,	$02,	$04,	ENDCymbal,	$08,	ENDKick,	$04,	ENDSnare
-	dc.b		ENDCymbal,	ENDSnare,	ENDKick,	$08,	ENDCymbal,	ENDKick,	$04,	$04
-	dc.b		ENDSnare,	$08,	ENDKick,	$0C,	$04,	$08,	ENDSnare,	$08
-	dc.b		ENDKick,	ENDKick,	ENDKick,	$04,	$04,	ENDSnare,	$08,	ENDKick
-	dc.b		$0C,	$04,	$08,	ENDSnare,	$04,	$04,	ENDKick,	$08
-	dc.b		$08,	$04,	$04,	ENDSnare,	$08,	ENDKick,	$0C,	$04
-	dc.b		$08,	ENDSnare,	$08,	ENDKick,	ENDKick,	ENDKick,	$04,	$04
-	dc.b		ENDSnare,	$08,	ENDKick,	$0C,	$04,	ENDSnare,	$02,	$02
-	dc.b		$04,	ENDCymbal,	$04,	ENDSnare,	ENDKick,	$08,	ENDCymbal,	ENDKick
-	dc.b		$04,	$04,	ENDSnare,	$08,	ENDKick,	$0C,	$04,	$08
-	dc.b		ENDSnare,	$08,	ENDKick,	ENDKick,	ENDKick,	$04,	$04,	ENDSnare
-	dc.b		$08,	ENDKick,	$0C,	$04,	$08,	ENDSnare,	$04,	$04
-	dc.b		ENDKick,	$08,	$08,	$04,	$04,	ENDSnare,	$08,	ENDKick
-	dc.b		$0C,	$04,	$08,	ENDSnare,	$08,	ENDKick,	ENDCymbal,	ENDKick
-	dc.b		$04,	$04,	ENDSnare,	$04,	$04,	ENDCymbal,	$0C,	ENDSnare
-	dc.b		$04,	$02,	$02,	$04,	ENDCymbal,	$04,	ENDSnare,	ENDSnare
-	dc.b		$08,	ENDCymbal,	$7F,	nRst,	$41
-	smpsFade
+Title_screen_DAC:
+	dc.b	dKick, $0C, dSnare, dSnare, dSnare, $08, dSnare, $04, dCrash, $0C, dSnare, dKick
+	dc.b	dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick, dSnare, dKick
+	dc.b	$06, nRst, $02, dSnare, dSnare, dSnare, $09, dSnare, $03, dKick, $0C, dSnare
+	dc.b	dSnare, $04, dSnare, dSnare, dSnare, nRst, nRst, dSnare, $06, dCrash, $12, dCrash
+	dc.b	$0C, dChina
 	smpsStop
 
-ENDING_Voices:
-	dc.b		$3D,$31,$31,$33,$31,$50,$52,$58,$59,$0F,$02,$02,$02,$04,$00,$00
-	dc.b		$00,$17,$09,$19,$19,$13,$0C,$14,$80;			Voice 00
+; PSG2 Data
+Title_screen_PSG2:
+	dc.b	nRst, $03
 
-	dc.b		$18,$36,$35,$30,$31,$5F,$1F,$5F,$5F,$13,$10,$04,$05,$08,$06,$05
-	dc.b		$07,$57,$45,$43,$07,$14,$20,$1E,$80;			Voice 01
+; PSG1 Data
+Title_screen_PSG1:
+	dc.b	nRst, $30
+	smpsLoop            $00, $06, Title_screen_PSG1
+	dc.b	nRst, $20
 
-	dc.b		$00,$64,$63,$00,$01,$1A,$5F,$92,$97,$12,$12,$0D,$01,$02,$03,$01
-	dc.b		$02,$36,$43,$23,$16,$18,$12,$14,$80;			Voice 02
+Title_screen_Loop00:
+	dc.b	nD5, $03, nE5, nFs5
+	smpsPSGAlterVol     $01
+	smpsAlterPitch      $FF
+	smpsLoop            $00, $05, Title_screen_Loop00
 
-	dc.b		$38,$33,$01,$51,$01,$10,$13,$1A,$1B,$0F,$1F,$1F,$1F,$01,$01,$01
-	dc.b		$01,$33,$03,$03,$08,$16,$1A,$19,$80;			Voice 03
-	even
+Title_screen_Loop01:
+	dc.b	nD5, $03, nE5, nFs5
+	smpsPSGAlterVol     $01
+	smpsAlterPitch      $01
+	smpsLoop            $00, $07, Title_screen_Loop01
+	smpsStop
+
+Title_screen_Voices:
+;	Voice $00
+;	$3A
+;	$51, $08, $51, $02, 	$1E, $1E, $1E, $10, 	$1F, $1F, $1F, $0F
+;	$00, $00, $00, $02, 	$0F, $0F, $0F, $1F, 	$18, $24, $22, $81
+	smpsVcAlgorithm     $02
+	smpsVcFeedback      $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $00, $05, $00, $05
+	smpsVcCoarseFreq    $02, $01, $08, $01
+	smpsVcRateScale     $00, $00, $00, $00
+	smpsVcAttackRate    $10, $1E, $1E, $1E
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $0F, $1F, $1F, $1F
+	smpsVcDecayRate2    $02, $00, $00, $00
+	smpsVcDecayLevel    $01, $00, $00, $00
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $01, $22, $24, $18
+
+;	Voice $01
+;	$20
+;	$36, $35, $30, $31, 	$DF, $DF, $9F, $9F, 	$07, $06, $09, $06
+;	$07, $06, $06, $08, 	$2F, $1F, $1F, $FF, 	$19, $37, $13, $80
+	smpsVcAlgorithm     $00
+	smpsVcFeedback      $04
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $03, $03, $03, $03
+	smpsVcCoarseFreq    $01, $00, $05, $06
+	smpsVcRateScale     $02, $02, $03, $03
+	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $06, $09, $06, $07
+	smpsVcDecayRate2    $08, $06, $06, $07
+	smpsVcDecayLevel    $0F, $01, $01, $02
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $00, $13, $37, $19
+
+;	Voice $02
+;	$3A
+;	$01, $07, $01, $01, 	$7D, $7D, $7D, $33, 	$0E, $0E, $0E, $03
+;	$00, $00, $00, $00, 	$1F, $FF, $1F, $1F, 	$18, $20, $2F, $80
+	smpsVcAlgorithm     $02
+	smpsVcFeedback      $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $00, $00, $00, $00
+	smpsVcCoarseFreq    $01, $01, $07, $01
+	smpsVcRateScale     $00, $01, $01, $01
+	smpsVcAttackRate    $33, $3D, $3D, $3D
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $03, $0E, $0E, $0E
+	smpsVcDecayRate2    $00, $00, $00, $00
+	smpsVcDecayLevel    $01, $01, $0F, $01
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $00, $2F, $20, $18
+
+;	Voice $03
+;	$39
+;	$06, $60, $30, $01, 	$3F, $3F, $5F, $5F, 	$11, $0F, $13, $09
+;	$05, $04, $04, $03, 	$2F, $2F, $2F, $2F, 	$27, $2C, $97, $80
+	smpsVcAlgorithm     $01
+	smpsVcFeedback      $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $00, $03, $06, $00
+	smpsVcCoarseFreq    $01, $00, $00, $06
+	smpsVcRateScale     $01, $01, $00, $00
+	smpsVcAttackRate    $1F, $1F, $3F, $3F
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $09, $13, $0F, $11
+	smpsVcDecayRate2    $03, $04, $04, $05
+	smpsVcDecayLevel    $02, $02, $02, $02
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $00, $17, $2C, $27
+

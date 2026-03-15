@@ -126,9 +126,9 @@ Vectors:
 ; byte_100:
 Header:
 	dc.b "SEGA GENESIS    " ; Console name
-	dc.b "(C)SEGA 1992.SEP" ; Copyright holder and release date (generally year)
-	dc.b "Sonic ERaZor 2 By Selbi                         " ; Domestic name
-	dc.b "Sonic ERaZor 2 By Selbi                         " ; International name
+	dc.b "(C)SEGA 2026.APR" ; Copyright holder and release date (generally year)
+	dc.b "Oil Ocean Challenge By RobiWanKenobi            " ; Domestic name
+	dc.b "Oil Ocean Challenge By RobiWanKenobi            " ; International name
     if gameRevision=0
 	dc.b "GM 00001051-00"   ; Version (REV00)
     elseif gameRevision=1
@@ -152,7 +152,7 @@ Space:        dc.b  " "
 RamStartLocation:  dc.l  $200001
 RamEndingLocation:  dc.l  $2003FF
 	dc.b "            "	; Modem support
-	dc.b "Meine fresse                            "	; Notes (unused, anything can be put in this space, but it has to be 52 bytes.)
+	dc.b "Inspired by Sonic ERaZor                "	; Notes (unused, anything can be put in this space, but it has to be 52 bytes.)
 	dc.b "JUE             " ; Country code (region)
 EndOfHeader:
           even

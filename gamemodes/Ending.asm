@@ -1628,9 +1628,9 @@ byte_BCD9:	creditText 0,"LOCKY  P"
 
 ; intro text
 vram_src := ArtTile_ArtNem_CreditText
-byte_BCE9:	creditText   0,"  "
+byte_BCE9:	creditText   0,"IN"
 byte_BCEE:	creditText   0,"   "
-byte_BCF6:	creditText   0,"                    "
+byte_BCF6:	creditText   0,"SONIC THE HEDGEHOG  "
 byte_BD1A:	creditText   0,"     "
 
  charset ; revert character set
