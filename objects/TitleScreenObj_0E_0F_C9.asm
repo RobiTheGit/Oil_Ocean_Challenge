@@ -66,8 +66,7 @@ Obj0E_Sonic_Init:
 	lea	(IntroEmblemTop).w,a1
 	move.l	#Obj0E,(a1) ; load obj0E (flashing intro stars) at $FFFFD140
 	move.b	#6,subtype(a1)				; logo top
-	moveq	#SndID_Sparkle,d0
-	jmpto	(PlaySound).l, JmpTo4_PlaySound
+	rts
 ; ===========================================================================
 
 loc_12EC2:
@@ -131,6 +130,7 @@ loc_12F20:
 	swap	d0
 	move.w	d0,x_pixel(a0)
 +
+	rts
 	bra.w	DisplaySprite
 ; ===========================================================================
 
@@ -200,6 +200,7 @@ loc_12FD6:
 	addq.b	#2,routine_secondary(a0)
 	lea	(IntroSmallStar1).w,a1
 	bsr.w	DeleteObject2 ; delete object at $FFFFB180
+	rts
 	bra.w	DisplaySprite
 ; ===========================================================================
 
@@ -383,8 +384,7 @@ loc_1319E:
 	move.w	d0,y_pixel(a0)
 	swap	d0
 	move.w	d0,x_pixel(a0)
-	moveq	#SndID_Sparkle,d0 ; play intro sparkle sound
-	jmpto	(PlaySound).l, JmpTo4_PlaySound
+	rts
 ; ===========================================================================
 ; unknown
 word_131DC:

@@ -206,14 +206,10 @@ TwoPlayerResultsDone_ZoneOrSpecialStages:
 	move.b	#3,(Life_count).w
 	move.b	#3,(Life_count_2P).w
 +
-	move.b	#GameModeID_2PLevelSelect,(Game_Mode).w ; => LevelSelectMenu2P
 	rts
 ; ===========================================================================
 ; loc_8020:
 TwoPlayerResultsDone_Game:
-	subq.w	#1,d0	; were we at the game results screen? (VsRSID_Game)
-	bne.s	TwoPlayerResultsDone_SpecialStage ; if not, branch
-	move.b	#GameModeID_SegaScreen,(Game_Mode).w ; => SegaScreen
 	rts
 ; ===========================================================================
 ; loc_802C:
