@@ -100,7 +100,7 @@ nMaxPSG2			EQU nB6
 		enum dRim=dChina+1,dTimable,dLowTimbale,dCngSlp,dCowbell,dTamb,dAgogo,dLowAgogo
 		enum dShaker=dLowAgogo+1,dKick2,dSnare1,dSnare3
 		enum dCrashCymbal=dCrash
-		enum dRideCymbal=dRide
+		enum dRideCymbal=dCupCym
 ; ---------------------------------------------------------------------------------------------
 ; Channel IDs for SFX
 cPSG1				EQU $80
