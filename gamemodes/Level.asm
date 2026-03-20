@@ -29,6 +29,8 @@ SubLoopPLCentry:
 ; ---------------------------------------------------------------------------
 ; loc_3EC4:
 Level:
+	move.w #oil_ocean_zone_act_2,(Current_ZoneAndAct).w
+
 	clr.l  (Score).w
 	move.B	#1,(HUD_Enabled).w
 	bset	#GameModeFlag_TitleCard,(Game_Mode).w ; add $80 to screen mode (for pre level sequence)
