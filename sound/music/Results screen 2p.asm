@@ -1,105 +1,223 @@
-BGM_Dummy_Header:
-	smpsHeaderStartSong	3
-	smpsHeaderVoice		BGM_Dummy_Voices
-	smpsHeaderChan		$04, $00
-	smpsHeaderTempo		$02, $0A
+GooglePlayStock_Header:
+	smpsHeaderStartSong 1
+	smpsHeaderVoice	GooglePlayStock_Voices
+	smpsHeaderChan	$06, $03
+	smpsHeaderTempo	$02, $03
 
-	smpsHeaderDAC		BGM_Dummy_DAC
-	smpsHeaderFM		BGM_Dummy_FM1,	$00, $0B
-	smpsHeaderFM		BGM_Dummy_FM2,	$00, $0D
-	smpsHeaderFM		BGM_Dummy_FM3,	$00, $09
+	smpsHeaderDAC	GooglePlayStock_DAC
+	smpsHeaderFM	GooglePlayStock_Bass,			smpsPitch00,	$06
+	smpsHeaderFM	GooglePlayStock_Melody,			smpsPitch03hi,	$08
+	smpsHeaderFM	GooglePlayStock_Chords,			smpsPitch00,	$08
+	smpsHeaderFM	GooglePlayStock_Brass,			smpsPitch01hi,	$0F
+	smpsHeaderFM	GooglePlayStock_StockPiano,		smpsPitch02lo,	$10
+	smpsHeaderPSG	GooglePlayStock_PSG_Arpeggio,	smpsPitch00,	$03, $00, $00
+	smpsHeaderPSG	GooglePlayStock_PSG_Arpeggio2,	smpsPitch01hi,	$03, $00, $00
+	smpsHeaderPSG	GooglePlayStock_HiHats,			smpsPitch00,	$00, $E7, $00
 
-; FM1 Data
-BGM_Dummy_FM1:
-	smpsSetvoice	$00
-	dc.b	nC5, $04, nD5
-
-BGM_Dummy_Jump00:
-	smpsSetvoice	$00
-	dc.b	nE5, $10, nG5, nF5, $08, nE5, nD5, nF5, nE5, $18, nC5, $08
-	dc.b	nG4, $18, nF4, $04, nG4, nA4, $10, nC5, nD5, $08, nC5, nB4
-	dc.b	nC5, nD5, $18, nE5, $08, nD5, $10, nRst, $08, nC5, $04, nD5
-	dc.b	nE5, $10, nG5, nAb5, $08, nG5, nF5, nAb5, nG5, $18, nB5, $08
-	dc.b	nC6, $18, nD5, $04, nE5, $04, nF5, $18, nG5, $08, nA5, $20
-	dc.b	nG5, $18, nF5, $04, nE5, nD5, $10, nRst, nA5, $18, nG5, $18
-	dc.b	nF5, $10, nD5, $40, nA6, $18, nG6, $18, nC7, $10, nB6, $40
-	dc.b	nA5, $18, nG5, nF5, $10, nD5, $40, nA6, $18, nG6, nC7, $10
-	dc.b	nD7, $38, nC5, $04, nD5
-	smpsJump	BGM_Dummy_Jump00
-
-; FM2 Data
-BGM_Dummy_FM2:
-	smpsSetvoice	$00
-	dc.b	nRst, $08
-
-BGM_Dummy_Jump01:
-	smpsCall	BGM_Dummy_Call00
-	dc.b	nAb3, $04, nRst
-	smpsCall	BGM_Dummy_Call00
-	dc.b	nBb3, $04, nRst, nF2, $08, nRst, $10, nF2, $02, nRst, nF2, nRst
-	dc.b	nFs2, $04, nRst, nFs2, $10, nC3, $04, nRst, nG3, $08, nRst, $10
-	dc.b	nG3, $02, nRst, nG3, nRst, nG2, $04, nRst, nG2, $10, nB2, $08
-	smpsLoop	$00, $02, BGM_Dummy_Jump01
-	dc.b	nF2, $40, nG2, nF2, nG2, nF2, nG2, nF2, nG2
-	smpsJump	BGM_Dummy_Jump01
-
-BGM_Dummy_Call00:
-	dc.b	nC3, $08, nRst, $10, nC3, $02, nRst, nC3, nRst, nC3, $04, nRst
-	dc.b	nC3, $10
-	smpsReturn
-
-; FM3 Data
-BGM_Dummy_FM3:
-	smpsSetvoice	$00
-	dc.b	nRst, $08
-
-BGM_Dummy_Jump02:
-	smpsCall	BGM_Dummy_Call02
-	dc.b	nA3, $04, nRst, nF3, nRst, nF4, $08, nA3, $04, nRst, nA3, nRst
-	dc.b	nFs3, $04, nRst, nD4, $08, nA3, $04, nRst, nB3, nRst, nG3, nRst
-	dc.b	nF4, $08, nE4, nD4, $04, nE4, nD4, nC4, nB3, nA3, nG3, nF3
-	smpsCall	BGM_Dummy_Call02
-	dc.b	nA3, $04, nRst, nF3, nRst, nC4, nRst, nA3, nRst, nA3, nRst, nFs3
-	dc.b	nRst, $04, nC4, nRst, nA3, nRst, nB3, nRst, nG3, nRst, nD4, nRst
-	dc.b	nB3, $04, nRst, nG3, nB3, nD4, nF4, nG4, nB4, nD5, nG5
-
-BGM_Dummy_Loop00:
-	smpsCall	BGM_Dummy_Call03
-	dc.b	nD4, $08
-	smpsLoop	$00, $03, BGM_Dummy_Loop00
-	smpsCall	BGM_Dummy_Call03
-	dc.b	nA4, $08
-	smpsJump	BGM_Dummy_Jump02
-
-BGM_Dummy_Call02:
-	dc.b	nE4, $04, nRst, nC4, nRst, nG4, $08, nC4, $04, nRst, nE4, nRst
-	dc.b	nC4, $04, nRst, nAb4, $08, nC4, $04, nRst, $04, nE4, $04, nRst
-	dc.b	nC4, nRst, nA4, $08, nE4, $04, nRst, nE4, nRst, nC4, $04, nRst
-	dc.b	nBb4, $08, nC4, $04, nRst
-	smpsReturn
-
-BGM_Dummy_Call03:
-	dc.b	nF3, $08, nA3, nC4, nE4, $10, nF4, nC4, $08
-	dc.b	nG3, $08, nB3, nD4, nF4, $10, nG4
-	smpsReturn
 
 ; DAC Data
-BGM_Dummy_DAC:
-	smpsStop
+GooglePlayStock_DAC:
+	smpsPan			 panCenter, $00
+	dc.b	dCrash, $08, dSnare, $08, dKick, $04, dKick, $04, dSnare, $08, dKick, $08
+	dc.b	dSnare, $08, dKick, $04, dKick, $04, dSnare, $08, dKick, $08, dSnare, $08
+	dc.b	dKick, $04, dKick, $04, dSnare, $08, dKick, $08, dSnare, $08, dKick, $04
+	dc.b	dSnare, $04, dSnare, $02, dSnare, $02, dSnare, $04
+	smpsJump	GooglePlayStock_DAC
 
-BGM_Dummy_Voices:
-;	Voice $00
-	smpsVcAlgorithm		$02
-	smpsVcFeedback		$07
-	smpsVcUnusedBits	$00
-	smpsVcDetune		$00, $03, $00, $07
-	smpsVcCoarseFreq	$01, $03, $0C, $01
-	smpsVcRateScale		$01, $01, $01, $01
-	smpsVcAttackRate	$1F, $15, $18, $18
-	smpsVcAmpMod		$00, $00, $00, $00
-	smpsVcDecayRate1	$0F, $09, $04, $04
-	smpsVcDecayRate2	$0B, $03, $01, $00
-	smpsVcDecayLevel	$00, $01, $01, $01
-	smpsVcReleaseRate	$06, $06, $06, $06
-	smpsVcTotalLevel	$00, $25, $2F, $25
+GooglePlayStock_Bass:
+	smpsSetvoice		 $04
+	smpsPan			 panCenter, $00
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+GooglePlayStock_Bass_Loop:
+	dc.b	nG2, $04, nG2, $04, nG2, $04, nG2, $04, nG2, $04, nG2, $04
+	dc.b	nG2, $04, nG2, $04, nD2, $04, nD2, $04, nD2, $04, nD2, $04
+	dc.b	nD2, $04, nD2, $04, nD2, $04, nD2, $04, nC2, $04, nC2, $04
+	dc.b	nC2, $04, nC2, $04, nC2, $04, nC2, $04, nC2, $04, nC2, $04
+	dc.b	nC2, $04, nC2, $04, nC2, $04, nC2, $04, nC2, $04, nC2, $04
+	dc.b	nC2, $04, nC2, $04
+	smpsJump	GooglePlayStock_Bass_Loop
 
+GooglePlayStock_Chords:
+	smpsSetvoice		 $01
+	smpsPan			 panCenter, $00
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $04
+GooglePlayStock_Chords_Loop:
+	dc.b	nG4, $04, nRst, $08, nG4, $08, nG4, $04, nG4, $04
+	dc.b	nRst, $04, nFs4, $04, nRst, $08, nFs4, $08, nFs4, $04, nFs4, $04
+	dc.b	nRst, $04, nE4, $04, nRst, $08, nE4, $08, nE4, $04, nE4, $04
+	dc.b	nRst, $04, nE4, $04, nRst, $08, nE4, $08, nE4, $04, nE4, $04
+	dc.b	nRst, $04
+	smpsJump	GooglePlayStock_Chords_Loop
+
+GooglePlayStock_Brass:
+	smpsSetvoice		 $03
+	smpsPan			 panCenter, $00
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $18
+GooglePlayStock_Brass_Loop:
+	dc.b	nD4, $02, nD4, $06, nRst, $14, nD4
+	dc.b	$02, nG4, $02, nD5, $04, nG4, $04, nRst, $1C, nC5, $04, nRst
+	dc.b	$04, nG4, $04, nRst, $04, nD4, $04, nRst, $04, nC4, $04, nG4
+	dc.b	$08, nRst, $18
+	smpsJump	GooglePlayStock_Brass_Loop
+
+GooglePlayStock_StockPiano:
+	smpsSetvoice		 $00
+	smpsPan			 panCenter, $00
+	dc.b	nG4, $04, nG4, $04, nG4, $04, nG4, $04, nG4, $04, nG4, $04
+	dc.b	nG4, $04, nG4, $04, nD5, $04, nD5, $04, nD5, $04, nD5, $04
+	dc.b	nD5, $04, nD5, $04, nD5, $04, nD5, $04, nC5, $04, nC5, $04
+	dc.b	nC5, $04, nC5, $04, nC5, $04, nC5, $04, nC5, $04, nC5, $04
+	dc.b	nC5, $04, nC5, $04, nC5, $04, nC5, $04, nC5, $04, nC5, $04
+	dc.b	nC5, $04, nC5, $04
+	smpsJump	GooglePlayStock_StockPiano
+
+GooglePlayStock_PSG_Arpeggio:
+	dc.b	nRst, $01
+GooglePlayStock_PSG_Arpeggio2:
+	smpsPSGvoice		 $00
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+GooglePlayStock_PSG_Loop:
+	dc.b	nG1, $04, nD1, $04, nC1, $04, nB1, $04
+	smpsJump	GooglePlayStock_PSG_Loop
+
+GooglePlayStock_Melody:
+	smpsSetvoice		 $02
+	smpsPan			 panCenter, $00
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $1C
+GooglePlayStock_Melody_Loop:
+	dc.b	nG1, $04, nG1, $04, nG1, $04, nRst
+	dc.b	$04, nA1, $08, nRst, $08, nG1, $04, nC2, $06, nB1, $06, nA1
+	dc.b	$04, nB1, $08, nG1, $08, nA1, $06, nB1, $06, nG1, $10, nG1
+	dc.b	$04, nRst, $1C, nG1, $04, nG1, $04, nG1, $04, nRst, $04, nA1
+	dc.b	$08, nRst, $08, nG1, $04, nC2, $06, nB1, $06, nA1, $04, nB1
+	dc.b	$08, nC2, $08, nG1, $06, nC1, $03, $03, nD2, $14
+
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+	dc.b	nRst, $20, nRst, $20, nRst, $20, nRst, $20
+
+	dc.b	nRst, $1C
+	smpsJump	GooglePlayStock_Melody_Loop
+
+GooglePlayStock_HiHats:
+	smpsPSGform		  $E7
+	smpsPSGvoice		 fTone_04
+	dc.b	nMaxPSG, $08
+	smpsPSGvoice		 fTone_02
+	dc.b 	nMaxPSG, $04, $02, $02
+	dc.b	nMaxPSG, $04, $02, $02, $04, $02, $02
+	dc.b	nMaxPSG, $04, $02, $02, $04, $02, $02
+	dc.b	nMaxPSG, $04, $02, $02, $04, $02, $02
+
+	dc.b	nMaxPSG, $04, $02, $02, $04, $02, $02
+	dc.b	nMaxPSG, $04, $02, $02, $04, $02, $02
+	dc.b	nMaxPSG, $04, $02, $02, $04, $02, $02
+	dc.b	nMaxPSG, $04, $02, $02, $04, $02, $02
+
+	smpsJump	GooglePlayStock_HiHats
+
+GooglePlayStock_Voices:
+;	Voice $00	Piano
+;	$3C
+;	$21, $01, $53, $11, 	$DF, $99, $DF, $99, 	$00, $07, $00, $08
+;	$08, $07, $08, $06, 	$40, $37, $40, $37, 	$20, $00, $1C, $00
+	smpsVcAlgorithm     $04
+	smpsVcFeedback      $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $01, $05, $00, $02
+	smpsVcCoarseFreq    $01, $03, $01, $01
+	smpsVcRateScale     $02, $03, $02, $03
+	smpsVcAttackRate    $19, $1F, $19, $1F
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $08, $00, $07, $00
+	smpsVcDecayRate2    $06, $08, $07, $08
+	smpsVcDecayLevel    $03, $04, $03, $04
+	smpsVcReleaseRate   $07, $00, $07, $00
+	smpsVcTotalLevel    $00, $1C, $00, $20
+
+; Synth Brass 1
+;	Voice $01
+;	$3A
+;	$01, $07, $31, $71, 	$8E, $8E, $8D, $53, 	$0E, $0E, $0E, $03
+;	$00, $00, $00, $07, 	$1F, $FF, $1F, $0F, 	$18, $28, $27, $80
+	smpsVcAlgorithm	$02
+	smpsVcFeedback	 $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune		 $07, $03, $00, $00
+	smpsVcCoarseFreq    $01, $01, $07, $01
+	smpsVcRateScale	$01, $02, $02, $02
+	smpsVcAttackRate    $13, $0D, $0E, $0E
+	smpsVcAmpMod		 $00, $00, $00, $00
+	smpsVcDecayRate1    $03, $0E, $0E, $0E
+	smpsVcDecayRate2    $07, $00, $00, $00
+	smpsVcDecayLevel    $00, $01, $0F, $01
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $00, $27, $28, $18
+
+; Bell Horn type thing
+;	Voice $02
+;	$3C
+;	$71, $72, $3F, $34, 	$8D, $52, $9F, $1F, 	$09, $00, $00, $0D
+;	$00, $00, $00, $00, 	$23, $08, $02, $F7, 	$15, $80, $1D, $87
+	smpsVcAlgorithm     $04
+	smpsVcFeedback      $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $03, $03, $07, $07
+	smpsVcCoarseFreq    $04, $0F, $02, $01
+	smpsVcRateScale     $00, $02, $01, $02
+	smpsVcAttackRate    $1F, $1F, $12, $0D
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $0D, $00, $00, $09
+	smpsVcDecayRate2    $00, $00, $00, $00
+	smpsVcDecayLevel    $0F, $00, $00, $02
+	smpsVcReleaseRate   $07, $02, $08, $03
+	smpsVcTotalLevel    $07, $1D, $00, $15
+
+; Synth Brass 2
+;	Voice $03
+;	$3D
+;	$01, $00, $01, $02, 	$12, $1F, $1F, $14, 	$07, $02, $02, $0A
+;	$05, $05, $05, $05, 	$2F, $2F, $2F, $AF, 	$1C, $80, $82, $80
+	smpsVcAlgorithm	$05
+	smpsVcFeedback	 $07
+	smpsVcUnusedBits    $00
+	smpsVcDetune		 $00, $00, $00, $00
+	smpsVcCoarseFreq    $02, $01, $00, $01
+	smpsVcRateScale	$00, $00, $00, $00
+	smpsVcAttackRate    $14, $1F, $1F, $12
+	smpsVcAmpMod		 $00, $00, $00, $00
+	smpsVcDecayRate1    $0A, $02, $02, $07
+	smpsVcDecayRate2    $05, $05, $05, $05
+	smpsVcDecayLevel    $0A, $02, $02, $02
+	smpsVcReleaseRate   $0F, $0F, $0F, $0F
+	smpsVcTotalLevel    $00, $02, $00, $1C
+
+; GHZ Bass
+;	Voice $04
+;	$20
+;	$36, $35, $30, $31, 	$DF, $DF, $9F, $9F, 	$07, $06, $09, $06
+;	$07, $06, $06, $08, 	$20, $10, $10, $F8, 	$19, $37, $13, $80
+	smpsVcAlgorithm     $00
+	smpsVcFeedback      $04
+	smpsVcUnusedBits    $00
+	smpsVcDetune        $03, $03, $03, $03
+	smpsVcCoarseFreq    $01, $00, $05, $06
+	smpsVcRateScale     $02, $02, $03, $03
+	smpsVcAttackRate    $1F, $1F, $1F, $1F
+	smpsVcAmpMod        $00, $00, $00, $00
+	smpsVcDecayRate1    $06, $09, $06, $07
+	smpsVcDecayRate2    $08, $06, $06, $07
+	smpsVcDecayLevel    $0F, $01, $01, $02
+	smpsVcReleaseRate   $08, $00, $00, $00
+	smpsVcTotalLevel    $00, $13, $37, $19
