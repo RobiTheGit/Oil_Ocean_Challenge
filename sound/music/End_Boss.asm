@@ -1,7 +1,7 @@
 End_Boss_Header:
 	smpsHeaderStartSong 2
 	smpsHeaderVoice     End_Boss_Voices
-	smpsHeaderChan      $06, $03
+	smpsHeaderChan	$06, $03
 	smpsHeaderTempo     $01, $A9
 
 	smpsHeaderDAC       End_Boss_DAC
@@ -12,7 +12,7 @@ End_Boss_Header:
 	smpsHeaderFM        End_Boss_FM5,	$F4, $14
 	smpsHeaderPSG       End_Boss_PSG1,	$D0, $06, $00, $00
 	smpsHeaderPSG       End_Boss_PSG2,	$F4, $05, $00, $00
-	smpsHeaderPSG       End_Boss_PSG3,	$FE, $03, $00, fTone_04
+	smpsHeaderPSG		End_Boss_PSG3,	$00, $00, $00, fTone_04
 
 ; FM1 Data
 End_Boss_FM1:
@@ -243,12 +243,10 @@ End_Boss_Jump03:
 
 ; PSG3 Data
 End_Boss_PSG3:
-	smpsPSGform         $E7
-	smpsNoteFill        $06
-
-End_Boss_Jump02:
-	dc.b	nBb5, $18, $18, $18, $0C, $0C
-	smpsJump            End_Boss_Jump02
+	smpsPSGform		  $E7
+	smpsPSGvoice		 fTone_04
+	dc.b	nMaxPSG, $06
+	smpsJump            End_Boss_PSG3
 
 ; DAC Data
 End_Boss_DAC:
